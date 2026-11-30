@@ -178,3 +178,4 @@ See [`compose.yaml`](../compose.yaml) for the Docker Compose configuration.
 
 - [Architecture Overview](./architecture.md)
 - [Project Structure](./PROJECT_STRUCTURE.md)
+- [Coding Standards](./coding-standards.md)

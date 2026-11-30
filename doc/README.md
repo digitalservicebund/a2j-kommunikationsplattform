@@ -15,6 +15,7 @@ This folder contains the technical documentation for the _Kommunikationsplattfor
 
 - [Development Guide](./development.md)
 - [Project Structure](./PROJECT_STRUCTURE.md)
+- [Coding Standards](./coding-standards.md)
 
 ## Misc
 
