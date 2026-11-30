@@ -3,7 +3,7 @@ import { Form, useActionData, useNavigation } from "react-router";
 import Alert from "~/components/Alert";
 import Button from "~/components/Button";
 import InputFile from "~/components/InputFile";
-import InputRadio from "~/components/InputRadio";
+import InputRadioGroup from "~/components/InputRadioGroup";
 import type { UploadDokumentType } from "~/domain/entities/dokument/dokument.entity";
 import {
   SCHRIFTSTUECK_EXTENSIONS,
@@ -78,14 +78,20 @@ export default function VerfahrenDokumentUploadForm({
   const isTypUnavailable = (option: UploadDokumentType) =>
     option === "SCHRIFTSTUECK" && hasSchriftstueck;
 
-  const handleTypChange = (option: UploadDokumentType) => {
-    // aria-disabled doesn't block the selection itself
-    if (disabled || isTypUnavailable(option)) {
-      return;
-    }
+  const typOptions = DOKUMENT_TYPES.map((option) => {
+    const label =
+      option === "SCHRIFTSTUECK" && schriftstueckLabel
+        ? schriftstueckLabel
+        : t.shared.dokumentType[option];
 
-    setTyp(option);
-  };
+    return {
+      value: option,
+      label: isTypUnavailable(option)
+        ? `${label} ${labels.alreadyUploaded}`
+        : label,
+      disabled: disabled || isTypUnavailable(option),
+    };
+  });
 
   return (
     <Form
@@ -102,35 +108,14 @@ export default function VerfahrenDokumentUploadForm({
         <input type="hidden" name="einreichungId" value={einreichungId} />
       )}
 
-      <fieldset className="kern-fieldset">
-        <legend className="kern-label">{labels.typLegend}</legend>
-        <div className="kern-fieldset__body kern-fieldset__body--horizontal">
-          {DOKUMENT_TYPES.map((option) => {
-            const id = `dokument-typ-${option.toLowerCase()}`;
-            const label =
-              option === "SCHRIFTSTUECK" && schriftstueckLabel
-                ? schriftstueckLabel
-                : t.shared.dokumentType[option];
-
-            return (
-              <InputRadio
-                key={option}
-                id={id}
-                name="typ"
-                value={option}
-                label={
-                  isTypUnavailable(option)
-                    ? `${label} ${labels.alreadyUploaded}`
-                    : label
-                }
-                checked={typ === option}
-                onChange={() => handleTypChange(option)}
-                aria-disabled={disabled || isTypUnavailable(option)}
-              />
-            );
-          })}
-        </div>
-      </fieldset>
+      <InputRadioGroup
+        id="dokument-typ"
+        name="typ"
+        legend={labels.typLegend}
+        options={typOptions}
+        value={typ}
+        onChange={setTyp}
+      />
 
       <InputFile
         // Key type would clear selection after type change

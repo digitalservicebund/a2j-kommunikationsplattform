@@ -9,7 +9,9 @@ import {
 import { z } from "zod";
 import FieldsetCard from "~/components/FieldsetCard";
 import InputCheckbox from "~/components/InputCheckbox";
-import InputRadio from "~/components/InputRadio";
+import InputRadioGroup, {
+  InputRadioGroupOption,
+} from "~/components/InputRadioGroup";
 import InputSelect from "~/components/InputSelect";
 import InputText from "~/components/InputText";
 import {
@@ -131,12 +133,6 @@ export default function BeteiligungFieldset({
     vertretungRolle?.referenz ?? [],
   );
 
-  const onBeteiligtenartChange: ChangeEventHandler<HTMLInputElement> =
-    useCallback((event) => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      setBeteiligtenart(event.currentTarget.value as Beteiligtenart);
-    }, []);
-
   const handleVertretungReferenzChange: ChangeEventHandler<HTMLInputElement> =
     useCallback((event) => {
       setVertretungReferenzen((referenzen) => {
@@ -160,6 +156,21 @@ export default function BeteiligungFieldset({
     field: keyof BeteiligungRolleFieldValues,
   ) => `${inputName("rollen")}[${index}][${field}]`;
 
+  const beteiligtenartOptions: InputRadioGroupOption<Beteiligtenart>[] = [
+    {
+      value: "natuerlichePerson",
+      label:
+        t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.options
+          .natuerlichePerson,
+    },
+    {
+      value: "organisation",
+      label:
+        t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.options
+          .organisation,
+    },
+  ];
+
   return (
     <FieldsetCard
       title={title}
@@ -180,35 +191,14 @@ export default function BeteiligungFieldset({
           value={beteiligtenart}
         />
       ) : (
-        <fieldset className="kern-fieldset">
-          <legend className="kern-label">
-            {t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.label}
-          </legend>
-          <div className="kern-fieldset__body kern-fieldset__body--horizontal">
-            <InputRadio
-              id={`${inputName("beteiligtenart")}-natuerlichePerson`}
-              name={inputName("beteiligtenart")}
-              label={
-                t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.options
-                  .natuerlichePerson
-              }
-              value="natuerlichePerson"
-              checked={beteiligtenart === "natuerlichePerson"}
-              onChange={onBeteiligtenartChange}
-            />
-            <InputRadio
-              id={`${inputName("beteiligtenart")}-organisation`}
-              name={inputName("beteiligtenart")}
-              label={
-                t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.options
-                  .organisation
-              }
-              value="organisation"
-              checked={beteiligtenart === "organisation"}
-              onChange={onBeteiligtenartChange}
-            />
-          </div>
-        </fieldset>
+        <InputRadioGroup<Beteiligtenart>
+          id={inputName("beteiligtenart")}
+          name={inputName("beteiligtenart")}
+          legend={t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.label}
+          options={beteiligtenartOptions}
+          value={beteiligtenart}
+          onChange={setBeteiligtenart}
+        />
       )}
 
       {/* Rollen */}
