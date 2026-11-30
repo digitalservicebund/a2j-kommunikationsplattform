@@ -186,7 +186,7 @@ This document lists the conventions and patterns that should be followed when wo
   ```ts
   export async function action({ request }: Route.ActionArgs) {
     const formData = await request.formData();
-    const input = parseActionFormData(formData, ActionInputSchema);
+    const input = safeParseActionFormData(formData, ActionInputSchema);
 
     if (!input.success) {
       return input.error;
