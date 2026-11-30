@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import Icon from "~/components/Icon";
-import type { Verfahren } from "~/domains/verfahren/entities/verfahren/verfahren.entity";
+import type { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
 import { useTranslations } from "~/services/translations/context";
 import { getVerfahrenDisplayName } from "./presentation/verfahrenDisplayName";
 import VerfahrenStatusBadge from "./VerfahrenStatusBadge.static";

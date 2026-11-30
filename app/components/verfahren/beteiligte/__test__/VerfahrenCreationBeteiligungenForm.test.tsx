@@ -4,13 +4,13 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { config } from "~/config/config";
-import { Beteiligung } from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
+import { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
-import { PLACEHOLDER_BEZEICHNUNG_OR_NACHNAME } from "~/domains/verfahren/services/buildPlaceholderBeteiligungInputs";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+import { PLACEHOLDER_BEZEICHNUNG_OR_NACHNAME } from "~/domain/services/buildPlaceholderBeteiligungInputs";
 import {
   makeNatuerlichePersonBeteiligung,
   makeOrganisationBeteiligung,

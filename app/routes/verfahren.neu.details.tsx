@@ -7,15 +7,15 @@ import Progress from "~/components/Progress";
 import VerfahrenDetailsFormSection from "~/components/verfahren/VerfahrenDetailsFormSection";
 import VerfahrenLoader from "~/components/verfahren/VerfahrenLoader.static";
 import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
-import loadKlageeinreichungDraft from "~/domains/verfahren/application/loadKlageeinreichungDraft.server";
-import { requireAuthSession } from "~/domains/verfahren/application/routeContext.server";
-import { requireVerfahrenSearchParam } from "~/domains/verfahren/application/verfahrenSearchParam.server";
+import loadKlageeinreichungDraft from "~/domain/application/loadKlageeinreichungDraft.server";
+import { requireAuthSession } from "~/domain/application/routeContext.server";
+import { requireVerfahrenSearchParam } from "~/domain/application/verfahrenSearchParam.server";
 import {
   fetchVerfahrenById,
   updateVerfahren,
-} from "~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server";
-import { VerfahrenAendernInputSchema } from "~/domains/verfahren/infrastructure/schemas/requests/verfahrenAendern.input.schema";
-import buildBeteiligungenInputFromVerfahren from "~/domains/verfahren/services/buildBeteiligungenInputFromVerfahren";
+} from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+import { VerfahrenAendernInputSchema } from "~/domain/infrastructure/schemas/requests/verfahrenAendern.input.schema";
+import buildBeteiligungenInputFromVerfahren from "~/domain/services/buildBeteiligungenInputFromVerfahren";
 import { authMiddleware } from "~/middleware/auth.server";
 import { useTranslations } from "~/services/translations/context";
 import de from "~/services/translations/de";

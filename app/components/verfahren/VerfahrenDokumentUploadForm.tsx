@@ -4,15 +4,15 @@ import Alert from "~/components/Alert";
 import Button from "~/components/Button";
 import InputFile from "~/components/InputFile";
 import InputRadio from "~/components/InputRadio";
-import type { UploadDokumentType } from "~/domains/verfahren/entities/dokument/dokument.entity";
+import type { UploadDokumentType } from "~/domain/entities/dokument/dokument.entity";
 import {
   SCHRIFTSTUECK_EXTENSIONS,
   SCHRIFTSTUECK_MIME_TYPES,
-} from "~/domains/verfahren/services/isSchriftstueckDatei";
+} from "~/domain/services/isSchriftstueckDatei";
 import {
   SIGNATURDATEI_EXTENSIONS,
   SIGNATURDATEI_MIME_TYPES,
-} from "~/domains/verfahren/services/isSignaturdatei";
+} from "~/domain/services/isSignaturdatei";
 import { useTranslations } from "~/services/translations/context";
 import type { ActionResult } from "~/utils/actionResult";
 

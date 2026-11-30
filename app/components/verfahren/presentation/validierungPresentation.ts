@@ -1,6 +1,6 @@
 import type { StatusBadgePresentation } from "~/components/StatusBadge";
-import type { Validierungsstatus } from "~/domains/verfahren/entities/validierungsstatus/validierungsstatus.entity";
-import { isValidierungslaufRunning } from "~/domains/verfahren/services/validierungslauf";
+import type { Validierungsstatus } from "~/domain/entities/validierungsstatus/validierungsstatus.entity";
+import { isValidierungslaufRunning } from "~/domain/services/validierungslauf";
 
 export type ValidierungBadgeLabels = {
   ready: string;

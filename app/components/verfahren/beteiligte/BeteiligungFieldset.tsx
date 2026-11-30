@@ -15,13 +15,13 @@ import InputText from "~/components/InputText";
 import {
   Beteiligtenart,
   BeteiligtenartSchema,
-} from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
-import { Kanzleiform } from "~/domains/verfahren/entities/codelisten/kanzleiform.entity";
-import { Rechtsform } from "~/domains/verfahren/entities/codelisten/rechtsform.entity";
+} from "~/domain/entities/beteiligung/beteiligung.entity";
+import { Kanzleiform } from "~/domain/entities/codelisten/kanzleiform.entity";
+import { Rechtsform } from "~/domain/entities/codelisten/rechtsform.entity";
 import {
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
 import { useTranslations } from "~/services/translations/context";
 
 export const BeteiligungRolleFieldValuesSchema = z.object({

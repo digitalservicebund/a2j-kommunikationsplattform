@@ -27,34 +27,34 @@ import {
   handleDokumentDelete,
   handleDokumentSichtbarkeit,
   handleDokumentUpload,
-} from "~/domains/verfahren/application/einreichungDokumentActions.server";
-import loadDokumenteWithValidierungsstatus from "~/domains/verfahren/application/loadDokumenteWithValidierungsstatus.server";
-import type { Verfahren } from "~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server";
+} from "~/domain/application/einreichungDokumentActions.server";
+import loadDokumenteWithValidierungsstatus from "~/domain/application/loadDokumenteWithValidierungsstatus.server";
+import type { Verfahren } from "~/domain/application/loadVerfahrenEinreichungBundle.server";
 import loadVerfahrenEinreichungenOverview, {
   EinreichungSummary,
-} from "~/domains/verfahren/application/loadVerfahrenEinreichungenOverview.server";
-import { requireAuthAndVerfahrenId } from "~/domains/verfahren/application/routeContext.server";
-import submitEinreichungIfNeeded from "~/domains/verfahren/application/submitEinreichungIfNeeded.server";
-import type { Beleg } from "~/domains/verfahren/entities/beleg/beleg.entity";
-import { EinreichungArtSchema } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
+} from "~/domain/application/loadVerfahrenEinreichungenOverview.server";
+import { requireAuthAndVerfahrenId } from "~/domain/application/routeContext.server";
+import submitEinreichungIfNeeded from "~/domain/application/submitEinreichungIfNeeded.server";
+import type { Beleg } from "~/domain/entities/beleg/beleg.entity";
+import { EinreichungArtSchema } from "~/domain/entities/einreichung/einreichung.entity";
 import {
   fetchBelegDownloadLink,
   fetchLatestBelegForEinreichung,
-} from "~/domains/verfahren/infrastructure/repositories/belegRepository.server";
+} from "~/domain/infrastructure/repositories/belegRepository.server";
 import {
   createEinreichung,
   deleteEinreichung,
   fetchEinreichungById,
-} from "~/domains/verfahren/infrastructure/repositories/einreichungRepository.server";
-import { fetchGerichtInformation } from "~/domains/verfahren/infrastructure/repositories/gerichtInformationRepository.server";
-import { deleteVerfahren } from "~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server";
-import { GerichtInformation } from "~/domains/verfahren/infrastructure/schemas/gerichtInformation.schema";
-import canDeleteEinreichung from "~/domains/verfahren/services/canDeleteEinreichung";
+} from "~/domain/infrastructure/repositories/einreichungRepository.server";
+import { fetchGerichtInformation } from "~/domain/infrastructure/repositories/gerichtInformationRepository.server";
+import { deleteVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+import { GerichtInformation } from "~/domain/infrastructure/schemas/gerichtInformation.schema";
+import canDeleteEinreichung from "~/domain/services/canDeleteEinreichung";
 import findEinreichungDraft, {
   sortEinreichungenNewestFirst,
-} from "~/domains/verfahren/services/findEinreichungDraft.ts";
-import isKlageeinreichung from "~/domains/verfahren/services/isKlageeinreichung";
-import isVerfahrenDraft from "~/domains/verfahren/services/isVerfahrenDraft";
+} from "~/domain/services/findEinreichungDraft.ts";
+import isKlageeinreichung from "~/domain/services/isKlageeinreichung";
+import isVerfahrenDraft from "~/domain/services/isVerfahrenDraft";
 import { authMiddleware } from "~/middleware/auth.server";
 import { AuthSession } from "~/services/auth/auth.types";
 import { useTranslations } from "~/services/translations/context";

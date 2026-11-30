@@ -1,16 +1,16 @@
-import { Beteiligung } from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
-import { ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE } from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
+import { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
+import { ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE } from "~/domain/entities/codelisten/rollenbezeichnung.entity";
 import {
   getBeteiligteByRoleCode,
   getBeteiligteDisplayName,
   getGeschaeftszeichenByRoleCode,
   getProzessbevollmaechtigteByReferenz,
-} from "~/domains/verfahren/services/beteiligteByRole";
+} from "~/domain/services/beteiligteByRole";
 import {
   getBeteiligteAnschrift,
   getBeteiligteEmail,
   getBeteiligteTelefon,
-} from "~/domains/verfahren/services/beteiligteContactInfo";
+} from "~/domain/services/beteiligteContactInfo";
 
 export type ProzessbevollmaechtigterSummaryItem = {
   name: string | null;

@@ -4,12 +4,12 @@ import { NOT_AVAILABLE_LABEL } from "~/components/verfahren/presentation/placeho
 import VerfahrenBriefSummaryOfBeteiligte from "~/components/verfahren/VerfahrenBriefSummaryOfBeteiligte";
 import VerfahrenBriefSummaryOfGericht from "~/components/verfahren/VerfahrenBriefSummaryOfGericht.static";
 import VerfahrenStatusBadge from "~/components/verfahren/VerfahrenStatusBadge.static";
-import type { Verfahren } from "~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server";
+import type { Verfahren } from "~/domain/application/loadVerfahrenEinreichungBundle.server";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
-import { GerichtInformation } from "~/domains/verfahren/infrastructure/schemas/gerichtInformation.schema";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+import { GerichtInformation } from "~/domain/infrastructure/schemas/gerichtInformation.schema";
 import { useTranslations } from "~/services/translations/context";
 import { getVerfahrenDisplayName } from "./presentation/verfahrenDisplayName";
 

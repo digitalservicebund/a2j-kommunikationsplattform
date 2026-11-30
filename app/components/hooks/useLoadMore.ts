@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useFetcher, useSearchParams } from "react-router";
-import type { Verfahren } from "~/domains/verfahren/entities/verfahren/verfahren.entity";
+import type { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
 import type { LoaderData, VerfahrenLoaderData } from "~/routes/_index";
 
 const getFormData = (

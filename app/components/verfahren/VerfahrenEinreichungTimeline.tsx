@@ -1,11 +1,11 @@
 import VerfahrenDokumentItem from "~/components/verfahren/VerfahrenDokumentItem";
 import VerfahrenTimelineStatusBadge from "~/components/verfahren/VerfahrenTimelineStatusBadge";
 import VerfahrenTimelineStep from "~/components/verfahren/VerfahrenTimelineStep";
-import type { EinreichungSummary } from "~/domains/verfahren/application/loadVerfahrenEinreichungenOverview.server";
+import type { EinreichungSummary } from "~/domain/application/loadVerfahrenEinreichungenOverview.server";
 import {
   sortEinreichungenNewestFirst,
   isEinreichungDraft,
-} from "~/domains/verfahren/services/findEinreichungDraft.ts";
+} from "~/domain/services/findEinreichungDraft.ts";
 import { useTranslations } from "~/services/translations/context";
 import { formatDate } from "~/utils/dates";
 

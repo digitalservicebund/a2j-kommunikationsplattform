@@ -1,11 +1,11 @@
 import { useCallback, useMemo } from "react";
 import Button from "~/components/Button";
-import { Kanzleiform } from "~/domains/verfahren/entities/codelisten/kanzleiform.entity";
-import { Rechtsform } from "~/domains/verfahren/entities/codelisten/rechtsform.entity";
+import { Kanzleiform } from "~/domain/entities/codelisten/kanzleiform.entity";
+import { Rechtsform } from "~/domain/entities/codelisten/rechtsform.entity";
 import {
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
 import { useTranslations } from "~/services/translations/context";
 import BeteiligungFieldset, {
   BeteiligungFieldValues,

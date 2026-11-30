@@ -4,12 +4,12 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { Rechtsform } from "~/domains/verfahren/entities/codelisten/rechtsform.entity";
+import { Rechtsform } from "~/domain/entities/codelisten/rechtsform.entity";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
 import { makeEinzelanwaltKanzleiform } from "~tests/utils/factories/kanzleiform";
 import {
   getTestTranslations,

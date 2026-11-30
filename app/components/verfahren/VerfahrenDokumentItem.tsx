@@ -3,9 +3,9 @@ import Icon, { type IconName } from "~/components/Icon";
 import buildDokumentDateiHref from "~/components/verfahren/presentation/buildDokumentDateiHref";
 import formatDokumentSize from "~/components/verfahren/presentation/formatDokumentSize";
 import VerfahrenDokumentStatusBadge from "~/components/verfahren/VerfahrenDokumentStatusBadge";
-import type { Dokument } from "~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server";
-import type { DokumentType } from "~/domains/verfahren/entities/dokument/dokument.entity";
-import type { Validierungsstatus } from "~/domains/verfahren/entities/validierungsstatus/validierungsstatus.entity";
+import type { Dokument } from "~/domain/application/loadVerfahrenEinreichungBundle.server";
+import type { DokumentType } from "~/domain/entities/dokument/dokument.entity";
+import type { Validierungsstatus } from "~/domain/entities/validierungsstatus/validierungsstatus.entity";
 import { useTranslations } from "~/services/translations/context";
 
 // Custom icons, see styles.css. XJustiz-Dokumente aren't listed.

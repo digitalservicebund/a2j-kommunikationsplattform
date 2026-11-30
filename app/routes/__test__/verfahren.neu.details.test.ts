@@ -1,11 +1,11 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import loadVerfahrenEinreichungBundle from "~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server";
-import { fetchLatestBelegForEinreichung } from "~/domains/verfahren/infrastructure/repositories/belegRepository.server";
+import loadVerfahrenEinreichungBundle from "~/domain/application/loadVerfahrenEinreichungBundle.server";
+import { fetchLatestBelegForEinreichung } from "~/domain/infrastructure/repositories/belegRepository.server";
 import {
   fetchVerfahrenById,
   updateVerfahren,
-} from "~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server";
+} from "~/domain/infrastructure/repositories/verfahrenRepository.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import {
   makeNatuerlichePersonBeteiligung,
@@ -17,14 +17,10 @@ import { makeGericht } from "~tests/utils/factories/gericht";
 import { makeVerfahren } from "~tests/utils/factories/verfahren";
 
 vi.mock(
-  import("~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server"),
+  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
 );
-vi.mock(
-  import("~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server"),
-);
-vi.mock(
-  import("~/domains/verfahren/infrastructure/repositories/belegRepository.server"),
-);
+vi.mock(import("~/domain/application/loadVerfahrenEinreichungBundle.server"));
+vi.mock(import("~/domain/infrastructure/repositories/belegRepository.server"));
 vi.mock(import("~/middleware/auth.server"), () => ({
   authContext: {},
   authMiddleware: vi.fn(),

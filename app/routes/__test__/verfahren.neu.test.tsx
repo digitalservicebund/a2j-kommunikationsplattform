@@ -3,7 +3,7 @@
 import { fireEvent } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-import type { GerichtAuswahlOption } from "~/domains/verfahren/services/buildGerichtAuswahlOptions";
+import type { GerichtAuswahlOption } from "~/domain/services/buildGerichtAuswahlOptions";
 import { renderWithTestTranslations } from "~tests/utils/translationsUtil";
 
 vi.mock(import("~/middleware/auth.server"), () => ({

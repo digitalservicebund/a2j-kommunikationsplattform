@@ -3,7 +3,7 @@ import { Form, useActionData, useNavigation } from "react-router";
 import Alert from "~/components/Alert";
 import InputSelect from "~/components/InputSelect";
 import type { EinreichungDetails } from "~/components/verfahren/VerfahrenDraftKlageeinreichungSection";
-import { EinreichungArtSchema } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
+import { EinreichungArtSchema } from "~/domain/entities/einreichung/einreichung.entity";
 import { useTranslations } from "~/services/translations/context";
 import type { ActionResult } from "~/utils/actionResult";
 

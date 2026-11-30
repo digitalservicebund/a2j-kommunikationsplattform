@@ -1,6 +1,6 @@
 import StatusBadge from "~/components/StatusBadge";
 import { getEinreichungStatusPresentation } from "~/components/verfahren/presentation/statusPresentation";
-import type { Einreichung } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
+import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
 import { useTranslations } from "~/services/translations/context";
 
 type VerfahrenTimelineStatusBadgeProps = {

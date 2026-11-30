@@ -18,24 +18,24 @@ import {
   handleDokumentDelete,
   handleDokumentSichtbarkeit,
   handleDokumentUpload,
-} from "~/domains/verfahren/application/einreichungDokumentActions.server";
-import loadDokumenteWithValidierungsstatus from "~/domains/verfahren/application/loadDokumenteWithValidierungsstatus.server";
-import loadKlageeinreichungDraft from "~/domains/verfahren/application/loadKlageeinreichungDraft.server";
-import { requireAuthSession } from "~/domains/verfahren/application/routeContext.server";
-import { readVerfahrenSearchParam } from "~/domains/verfahren/application/verfahrenSearchParam.server";
-import { KLAGEEINREICHUNG_NAME } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
-import { DEFAULT_VERFAHRENSGEGENSTAND } from "~/domains/verfahren/entities/verfahren/verfahren.entity";
-import { uploadDokumentWithSignaturdatei } from "~/domains/verfahren/infrastructure/repositories/dokumentRepository.server";
-import { createEinreichung } from "~/domains/verfahren/infrastructure/repositories/einreichungRepository.server";
+} from "~/domain/application/einreichungDokumentActions.server";
+import loadDokumenteWithValidierungsstatus from "~/domain/application/loadDokumenteWithValidierungsstatus.server";
+import loadKlageeinreichungDraft from "~/domain/application/loadKlageeinreichungDraft.server";
+import { requireAuthSession } from "~/domain/application/routeContext.server";
+import { readVerfahrenSearchParam } from "~/domain/application/verfahrenSearchParam.server";
+import { KLAGEEINREICHUNG_NAME } from "~/domain/entities/einreichung/einreichung.entity";
+import { DEFAULT_VERFAHRENSGEGENSTAND } from "~/domain/entities/verfahren/verfahren.entity";
+import { uploadDokumentWithSignaturdatei } from "~/domain/infrastructure/repositories/dokumentRepository.server";
+import { createEinreichung } from "~/domain/infrastructure/repositories/einreichungRepository.server";
 import {
   fetchGerichte,
   fetchKanzleiformen,
   fetchRollenbezeichnungen,
-} from "~/domains/verfahren/infrastructure/repositories/stammdatenRepository.server";
-import { createVerfahren } from "~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server";
-import { VerfahrenAendernInputSchema } from "~/domains/verfahren/infrastructure/schemas/requests/verfahrenAendern.input.schema";
-import buildPlaceholderBeteiligungInputs from "~/domains/verfahren/services/buildPlaceholderBeteiligungInputs";
-import { isValidierungslaufRunning } from "~/domains/verfahren/services/validierungslauf";
+} from "~/domain/infrastructure/repositories/stammdatenRepository.server";
+import { createVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+import { VerfahrenAendernInputSchema } from "~/domain/infrastructure/schemas/requests/verfahrenAendern.input.schema";
+import buildPlaceholderBeteiligungInputs from "~/domain/services/buildPlaceholderBeteiligungInputs";
+import { isValidierungslaufRunning } from "~/domain/services/validierungslauf";
 import { authMiddleware } from "~/middleware/auth.server";
 import { AuthSession } from "~/services/auth/auth.types";
 import { useTranslations } from "~/services/translations/context";

@@ -1,8 +1,8 @@
 import { VerfahrenTimelineStepCardProps } from "~/components/verfahren/VerfahrenTimelineStepCard";
 import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
-import { Dokument } from "~/domains/verfahren/entities/dokument/dokument.entity";
-import { Einreichung } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
-import { isDraftEinreichungStatus } from "~/domains/verfahren/services/einreichungStatus";
+import { Dokument } from "~/domain/entities/dokument/dokument.entity";
+import { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import { isDraftEinreichungStatus } from "~/domain/services/einreichungStatus";
 import type { Translations } from "~/services/translations";
 import { formatDate } from "~/utils/dates";
 

@@ -17,22 +17,22 @@ import Icon from "~/components/Icon";
 import InputSelect from "~/components/InputSelect";
 import InputText from "~/components/InputText";
 import { PageMetadata } from "~/components/PageMetadata";
-import { requireAuthSession } from "~/domains/verfahren/application/routeContext.server";
+import { requireAuthSession } from "~/domain/application/routeContext.server";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
-import { Verfahren } from "~/domains/verfahren/entities/verfahren/verfahren.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+import { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
 import {
   LiftResponse,
   performLift,
   validateLiftCode,
-} from "~/domains/verfahren/infrastructure/repositories/liftRepository.server";
+} from "~/domain/infrastructure/repositories/liftRepository.server";
 import {
   getBeteiligteByRoleCode,
   getBeteiligteDisplayName,
-} from "~/domains/verfahren/services/beteiligteByRole";
-import preselectSafeId from "~/domains/verfahren/services/preselectSafeId";
+} from "~/domain/services/beteiligteByRole";
+import preselectSafeId from "~/domain/services/preselectSafeId";
 import { authMiddleware } from "~/middleware/auth.server";
 import { useTranslations } from "~/services/translations/context";
 import { de } from "~/services/translations/de";

@@ -2,7 +2,7 @@
 
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Dokument } from "~/domains/verfahren/entities/dokument/dokument.entity";
+import type { Dokument } from "~/domain/entities/dokument/dokument.entity";
 import { renderWithTestTranslations } from "~tests/utils/translationsUtil";
 import formatDokumentSize from "../presentation/formatDokumentSize";
 import VerfahrenDokumentItem from "../VerfahrenDokumentItem";

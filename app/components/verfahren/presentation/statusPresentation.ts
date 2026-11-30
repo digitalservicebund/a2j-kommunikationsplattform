@@ -1,7 +1,7 @@
 import type { StatusBadgePresentation } from "~/components/StatusBadge";
-import type { Beleg } from "~/domains/verfahren/entities/beleg/beleg.entity";
-import type { Einreichung } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
-import type { Verfahren } from "~/domains/verfahren/entities/verfahren/verfahren.entity";
+import type { Beleg } from "~/domain/entities/beleg/beleg.entity";
+import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import type { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
 
 // `icon` is only set for a status that deliberately looks different from the
 // others in its state; otherwise the badge shows the state's default icon.

@@ -1,4 +1,4 @@
-import { GerichtInformation } from "~/domains/verfahren/infrastructure/schemas/gerichtInformation.schema";
+import { GerichtInformation } from "~/domain/infrastructure/schemas/gerichtInformation.schema";
 
 export function makeGerichtInformation(
   params?: Partial<GerichtInformation>,

@@ -7,9 +7,9 @@ import Icon from "~/components/Icon";
 import { resolveDokumentPresentation } from "~/components/verfahren/presentation/validierungPresentation";
 import VerfahrenDokumentItem from "~/components/verfahren/VerfahrenDokumentItem";
 import VerfahrenDokumentSichtbarkeitSelect from "~/components/verfahren/VerfahrenDokumentSichtbarkeitSelect";
-import type { DokumentWithValidierungsstatus } from "~/domains/verfahren/application/loadDokumenteWithValidierungsstatus.server";
-import type { Einreichung } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
-import canDeleteDokument from "~/domains/verfahren/services/canDeleteDokument";
+import type { DokumentWithValidierungsstatus } from "~/domain/application/loadDokumenteWithValidierungsstatus.server";
+import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import canDeleteDokument from "~/domain/services/canDeleteDokument";
 import { useTranslations } from "~/services/translations/context";
 import type { ActionResult } from "~/utils/actionResult";
 

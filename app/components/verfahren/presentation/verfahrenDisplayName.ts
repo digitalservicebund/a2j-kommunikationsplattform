@@ -2,9 +2,9 @@ import { NOT_AVAILABLE_LABEL } from "~/components/verfahren/presentation/placeho
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
-import { Verfahren } from "~/domains/verfahren/entities/verfahren/verfahren.entity";
-import { getBeteiligteNamesByRoleCode } from "~/domains/verfahren/services/beteiligteByRole";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+import { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
+import { getBeteiligteNamesByRoleCode } from "~/domain/services/beteiligteByRole";
 
 /**
  * Returns a short name for a Verfahren that can be used as a display title.

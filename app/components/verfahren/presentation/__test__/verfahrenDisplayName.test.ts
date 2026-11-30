@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Beteiligung } from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
+import { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
 import { makeNatuerlichePersonBeteiligung } from "~tests/utils/factories/beteiligung";
 import {
   makeBeklagteRolle,

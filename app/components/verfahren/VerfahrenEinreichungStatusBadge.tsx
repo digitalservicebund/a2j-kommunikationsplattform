@@ -1,7 +1,7 @@
 import StatusBadge from "~/components/StatusBadge";
 import type { StatusBadgePresentation } from "~/components/StatusBadge";
 import { getBelegStatusPresentation } from "~/components/verfahren/presentation/statusPresentation";
-import type { Beleg } from "~/domains/verfahren/entities/beleg/beleg.entity";
+import type { Beleg } from "~/domain/entities/beleg/beleg.entity";
 
 type VerfahrenEinreichungStatusBadgeProps = {
   beleg: Beleg | null;

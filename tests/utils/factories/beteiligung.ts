@@ -2,7 +2,7 @@ import {
   NatuerlichePersonBeteiligung,
   OrganisationBeteiligung,
   RAKanzleiBeteiligung,
-} from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
+} from "~/domain/entities/beteiligung/beteiligung.entity";
 import {
   makeBeklagteRolle,
   makeKlaegerinRolle,

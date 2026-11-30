@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useFetcher } from "react-router";
 import Button from "~/components/Button";
 import Icon from "~/components/Icon";
-import type { Beleg } from "~/domains/verfahren/entities/beleg/beleg.entity";
+import type { Beleg } from "~/domain/entities/beleg/beleg.entity";
 import { useTranslations } from "~/services/translations/context";
 import type { ActionResult } from "~/utils/actionResult";
 

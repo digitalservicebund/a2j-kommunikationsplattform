@@ -1,7 +1,7 @@
 import {
   Kanzleiform,
   KANZLEIFORM_CODE_EINZELANWALT,
-} from "~/domains/verfahren/entities/codelisten/kanzleiform.entity";
+} from "~/domain/entities/codelisten/kanzleiform.entity";
 
 export function makeEinzelanwaltKanzleiform(
   params?: Omit<Partial<Kanzleiform>, "code">,

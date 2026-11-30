@@ -1,5 +1,5 @@
 import { InputSelectOption } from "~/components/InputSelect";
-import { SORT_VALUES } from "~/domains/verfahren/services/verfahrenListOptions";
+import { SORT_VALUES } from "~/domain/services/verfahrenListOptions";
 import { dictionaries } from "~/services/translations";
 
 const sortLabels: Record<(typeof SORT_VALUES)[number], string> = {

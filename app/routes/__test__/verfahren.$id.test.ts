@@ -4,25 +4,23 @@ import {
   handleDokumentDelete,
   handleDokumentSichtbarkeit,
   handleDokumentUpload,
-} from "~/domains/verfahren/application/einreichungDokumentActions.server";
-import type { Einreichung } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
+} from "~/domain/application/einreichungDokumentActions.server";
+import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
 import {
   deleteEinreichung,
   fetchEinreichungById,
-} from "~/domains/verfahren/infrastructure/repositories/einreichungRepository.server";
-import { deleteVerfahren } from "~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server";
+} from "~/domain/infrastructure/repositories/einreichungRepository.server";
+import { deleteVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
 import { ApiError } from "~/utils/apiError";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import { makeEinreichung } from "~tests/utils/factories/einreichung";
 
+vi.mock(import("~/domain/application/einreichungDokumentActions.server"));
 vi.mock(
-  import("~/domains/verfahren/application/einreichungDokumentActions.server"),
+  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
 );
 vi.mock(
-  import("~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server"),
-);
-vi.mock(
-  import("~/domains/verfahren/infrastructure/repositories/einreichungRepository.server"),
+  import("~/domain/infrastructure/repositories/einreichungRepository.server"),
 );
 vi.mock(import("~/middleware/auth.server"), () => ({
   authContext: {},

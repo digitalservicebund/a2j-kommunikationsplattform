@@ -4,7 +4,7 @@ import { render } from "@testing-library/react";
 import { createRef, type ReactNode } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-import type { Verfahren } from "~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server";
+import type { Verfahren } from "~/domain/application/loadVerfahrenEinreichungBundle.server";
 import { TranslationsProvider } from "~/services/translations/context";
 import { getTestTranslations } from "~tests/utils/translationsUtil";
 import type { DokumentWithValidierungsstatus } from "../VerfahrenDokumenteList";

@@ -1,5 +1,5 @@
-import { EinreichungWithValidierungsstatusDetails } from "~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server";
-import { Einreichung } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
+import { EinreichungWithValidierungsstatusDetails } from "~/domain/application/loadVerfahrenEinreichungBundle.server";
+import { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
 import { makeValidierungsstatus } from "./validierungsstatus";
 
 export function makeEinreichung(params?: Partial<Einreichung>): Einreichung {

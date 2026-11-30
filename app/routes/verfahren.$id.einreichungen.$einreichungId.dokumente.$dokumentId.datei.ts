@@ -1,8 +1,8 @@
 import { data, LoaderFunctionArgs } from "react-router";
 import z from "zod";
-import { requireAuthSession } from "~/domains/verfahren/application/routeContext.server";
-import { fetchDokumentDatei } from "~/domains/verfahren/infrastructure/repositories/dokumentRepository.server";
-import buildDokumentDateiHeaders from "~/domains/verfahren/services/buildDokumentDateiHeaders";
+import { requireAuthSession } from "~/domain/application/routeContext.server";
+import { fetchDokumentDatei } from "~/domain/infrastructure/repositories/dokumentRepository.server";
+import buildDokumentDateiHeaders from "~/domain/services/buildDokumentDateiHeaders";
 import { authMiddleware } from "~/middleware/auth.server";
 import { rethrowApiNotFoundAsRouteError } from "~/utils/apiError";
 

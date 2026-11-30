@@ -1,7 +1,7 @@
 import VerfahrenDokumenteList from "~/components/verfahren/VerfahrenDokumenteList";
 import VerfahrenDokumentUploadForm from "~/components/verfahren/VerfahrenDokumentUploadForm";
-import type { DokumentWithValidierungsstatus } from "~/domains/verfahren/application/loadDokumenteWithValidierungsstatus.server";
-import type { Einreichung } from "~/domains/verfahren/entities/einreichung/einreichung.entity";
+import type { DokumentWithValidierungsstatus } from "~/domain/application/loadDokumenteWithValidierungsstatus.server";
+import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
 
 type VerfahrenEinreichungDokumenteProps = {
   verfahrenId: string | undefined;

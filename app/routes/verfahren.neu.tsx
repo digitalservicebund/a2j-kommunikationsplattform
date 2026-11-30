@@ -4,16 +4,16 @@ import InputSelect from "~/components/InputSelect.tsx";
 import { PageMetadata } from "~/components/PageMetadata";
 import VerfahrenSelect from "~/components/verfahren/VerfahrenSelect";
 import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
-import { requireAuthSession } from "~/domains/verfahren/application/routeContext.server";
+import { requireAuthSession } from "~/domain/application/routeContext.server";
 import {
   ZOV_EINGABESYSTEM_URL,
   ZOV_GERICHTE,
-} from "~/domains/verfahren/entities/gericht/zovGerichte";
-import { fetchGerichte } from "~/domains/verfahren/infrastructure/repositories/stammdatenRepository.server";
+} from "~/domain/entities/gericht/zovGerichte";
+import { fetchGerichte } from "~/domain/infrastructure/repositories/stammdatenRepository.server";
 import buildGerichtAuswahlOptions, {
   GerichtAuswahlOption,
-} from "~/domains/verfahren/services/buildGerichtAuswahlOptions";
-import preselectSafeId from "~/domains/verfahren/services/preselectSafeId";
+} from "~/domain/services/buildGerichtAuswahlOptions";
+import preselectSafeId from "~/domain/services/preselectSafeId";
 import { authMiddleware } from "~/middleware/auth.server";
 import { Translations } from "~/services/translations";
 import { useTranslations } from "~/services/translations/context";

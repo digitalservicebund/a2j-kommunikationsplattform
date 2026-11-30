@@ -1,4 +1,4 @@
-import { Validierungsstatus } from "~/domains/verfahren/entities/validierungsstatus/validierungsstatus.entity";
+import { Validierungsstatus } from "~/domain/entities/validierungsstatus/validierungsstatus.entity";
 
 export function makeValidierungsstatus(
   params?: Partial<Validierungsstatus>,

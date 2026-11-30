@@ -2,27 +2,27 @@ import { MouseEventHandler, useCallback, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import Button from "~/components/Button";
 import { config } from "~/config/config";
-import { Beteiligung } from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
+import { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
 import {
   ANSCHRIFTSTYP_CODE_DIENST_GESCHAEFTSANSCHRIFT,
   ANSCHRIFTSTYP_CODE_PRIVATANSCHRIFT,
-} from "~/domains/verfahren/entities/codelisten/anschriftstyp.entity";
+} from "~/domain/entities/codelisten/anschriftstyp.entity";
 import {
   Kanzleiform,
   KANZLEIFORM_CODE_EINZELANWALT,
-} from "~/domains/verfahren/entities/codelisten/kanzleiform.entity";
-import { Rechtsform } from "~/domains/verfahren/entities/codelisten/rechtsform.entity";
+} from "~/domain/entities/codelisten/kanzleiform.entity";
+import { Rechtsform } from "~/domain/entities/codelisten/rechtsform.entity";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
 import {
   getBeteiligteEmail,
   getBeteiligteTelefon,
-} from "~/domains/verfahren/services/beteiligteContactInfo";
-import { PLACEHOLDER_BEZEICHNUNG_OR_NACHNAME } from "~/domains/verfahren/services/buildPlaceholderBeteiligungInputs";
-import generateRollennummer from "~/domains/verfahren/services/generateRollennummer";
+} from "~/domain/services/beteiligteContactInfo";
+import { PLACEHOLDER_BEZEICHNUNG_OR_NACHNAME } from "~/domain/services/buildPlaceholderBeteiligungInputs";
+import generateRollennummer from "~/domain/services/generateRollennummer";
 import { useTranslations } from "~/services/translations/context";
 import {
   BeteiligungFieldValues,

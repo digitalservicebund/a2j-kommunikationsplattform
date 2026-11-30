@@ -4,8 +4,8 @@ import Button from "~/components/Button";
 import { useEinreichungSubmission } from "~/components/hooks/useEinreichungSubmission";
 import type { EinreichungDetails } from "~/components/verfahren/VerfahrenDraftKlageeinreichungSection";
 import VerfahrenEinreichungDokumente from "~/components/verfahren/VerfahrenEinreichungDokumente";
-import hasSchriftstueck from "~/domains/verfahren/services/hasSchriftstueck";
-import { isValidierungslaufRunning } from "~/domains/verfahren/services/validierungslauf";
+import hasSchriftstueck from "~/domain/services/hasSchriftstueck";
+import { isValidierungslaufRunning } from "~/domain/services/validierungslauf";
 import { useTranslations } from "~/services/translations/context";
 
 type VerfahrenWeitereEinreichungDokumenteStepProps = {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { Beteiligung } from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
+import { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
 import {
   buildBeteiligteSummaryItems,
   formatAnschrift,

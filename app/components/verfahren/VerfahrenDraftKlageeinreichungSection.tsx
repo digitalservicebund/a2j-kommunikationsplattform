@@ -19,13 +19,13 @@ import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
 import type {
   EinreichungWithValidierungsstatusDetails,
   Verfahren,
-} from "~/domains/verfahren/application/loadVerfahrenEinreichungBundle.server";
-import type { Beleg } from "~/domains/verfahren/entities/beleg/beleg.entity";
+} from "~/domain/application/loadVerfahrenEinreichungBundle.server";
+import type { Beleg } from "~/domain/entities/beleg/beleg.entity";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
-import hasSchriftstueck from "~/domains/verfahren/services/hasSchriftstueck";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+import hasSchriftstueck from "~/domain/services/hasSchriftstueck";
 import { useTranslations } from "~/services/translations/context";
 
 export type EinreichungDetails = {

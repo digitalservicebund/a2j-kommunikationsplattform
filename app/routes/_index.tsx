@@ -13,15 +13,15 @@ import { VerfahrenCounter } from "~/components/verfahren/VerfahrenCounter";
 import VerfahrenFilterBar from "~/components/verfahren/VerfahrenFilterBar";
 import { VerfahrenLoadMoreButton } from "~/components/verfahren/VerfahrenLoadMoreButton";
 import { VerfahrenTable } from "~/components/verfahren/VerfahrenTable";
-import { requireAuthSession } from "~/domains/verfahren/application/routeContext.server";
-import type { CodeWert } from "~/domains/verfahren/entities/codelisten/codeWert.entity";
-import type { Verfahren } from "~/domains/verfahren/entities/verfahren/verfahren.entity";
-import { fetchGerichte } from "~/domains/verfahren/infrastructure/repositories/stammdatenRepository.server";
+import { requireAuthSession } from "~/domain/application/routeContext.server";
+import type { CodeWert } from "~/domain/entities/codelisten/codeWert.entity";
+import type { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
+import { fetchGerichte } from "~/domain/infrastructure/repositories/stammdatenRepository.server";
 import {
   fetchVerfahren,
   FetchVerfahrenOptionsSchema,
-} from "~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server";
-import { VERFAHREN_PAGE_LIMIT } from "~/domains/verfahren/services/verfahrenListOptions";
+} from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+import { VERFAHREN_PAGE_LIMIT } from "~/domain/services/verfahrenListOptions";
 import { authMiddleware } from "~/middleware/auth.server";
 import { useTranslations } from "~/services/translations/context";
 import { Route } from "./+types/_index";

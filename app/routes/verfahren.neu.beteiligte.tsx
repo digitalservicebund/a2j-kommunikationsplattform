@@ -12,32 +12,32 @@ import {
 import VerfahrenCreationBeteiligungenForm from "~/components/verfahren/beteiligte/VerfahrenCreationBeteiligungenForm";
 import VerfahrenLoader from "~/components/verfahren/VerfahrenLoader.static";
 import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
-import loadKlageeinreichungDraft from "~/domains/verfahren/application/loadKlageeinreichungDraft.server";
-import { requireAuthSession } from "~/domains/verfahren/application/routeContext.server";
-import { requireVerfahrenSearchParam } from "~/domains/verfahren/application/verfahrenSearchParam.server";
-import { Beteiligung } from "~/domains/verfahren/entities/beteiligung/beteiligung.entity";
+import loadKlageeinreichungDraft from "~/domain/application/loadKlageeinreichungDraft.server";
+import { requireAuthSession } from "~/domain/application/routeContext.server";
+import { requireVerfahrenSearchParam } from "~/domain/application/verfahrenSearchParam.server";
+import { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
 import {
   Anschriftstyp,
   ANSCHRIFTSTYP_CODE_DIENST_GESCHAEFTSANSCHRIFT,
   ANSCHRIFTSTYP_CODE_PRIVATANSCHRIFT,
-} from "~/domains/verfahren/entities/codelisten/anschriftstyp.entity";
-import { Kanzleiform } from "~/domains/verfahren/entities/codelisten/kanzleiform.entity";
-import { Rechtsform } from "~/domains/verfahren/entities/codelisten/rechtsform.entity";
+} from "~/domain/entities/codelisten/anschriftstyp.entity";
+import { Kanzleiform } from "~/domain/entities/codelisten/kanzleiform.entity";
+import { Rechtsform } from "~/domain/entities/codelisten/rechtsform.entity";
 import {
   Rollenbezeichnung,
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domains/verfahren/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
 import {
   Staat,
   STAAT_CODE_DEUTSCHLAND,
-} from "~/domains/verfahren/entities/codelisten/staat.entity";
+} from "~/domain/entities/codelisten/staat.entity";
 import {
   Telekommunikationsart,
   TELEKOMMUNIKATIONSART_CODE_EMAIL,
   TELEKOMMUNIKATIONSART_CODE_MOBILTELEFON,
-} from "~/domains/verfahren/entities/codelisten/telekommunikationsart";
+} from "~/domain/entities/codelisten/telekommunikationsart";
 import {
   fetchAnschriftstypen,
   fetchKanzleiformen,
@@ -45,13 +45,13 @@ import {
   fetchRollenbezeichnungen,
   fetchStaaten,
   fetchTelekommunikationsarten,
-} from "~/domains/verfahren/infrastructure/repositories/stammdatenRepository.server";
-import { updateVerfahren } from "~/domains/verfahren/infrastructure/repositories/verfahrenRepository.server";
-import { AnschriftInput } from "~/domains/verfahren/infrastructure/schemas/requests/anschrift.input.schema";
-import { BeteiligungInput } from "~/domains/verfahren/infrastructure/schemas/requests/beteiligung.input.schema";
-import { VerfahrenAendernInputSchema } from "~/domains/verfahren/infrastructure/schemas/requests/verfahrenAendern.input.schema";
-import { buildBeteiligungInputFromBeteiligung } from "~/domains/verfahren/services/buildBeteiligungenInputFromVerfahren";
-import resolveCodeWertId from "~/domains/verfahren/services/resolveCodeWertId";
+} from "~/domain/infrastructure/repositories/stammdatenRepository.server";
+import { updateVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+import { AnschriftInput } from "~/domain/infrastructure/schemas/requests/anschrift.input.schema";
+import { BeteiligungInput } from "~/domain/infrastructure/schemas/requests/beteiligung.input.schema";
+import { VerfahrenAendernInputSchema } from "~/domain/infrastructure/schemas/requests/verfahrenAendern.input.schema";
+import { buildBeteiligungInputFromBeteiligung } from "~/domain/services/buildBeteiligungenInputFromVerfahren";
+import resolveCodeWertId from "~/domain/services/resolveCodeWertId";
 import { authMiddleware } from "~/middleware/auth.server";
 import { useTranslations } from "~/services/translations/context";
 import de from "~/services/translations/de";

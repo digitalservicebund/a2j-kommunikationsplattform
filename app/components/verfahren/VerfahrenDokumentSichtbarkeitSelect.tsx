@@ -1,6 +1,6 @@
 import { useFetcher } from "react-router";
 import VerfahrenSichtbarkeitSelect from "~/components/verfahren/VerfahrenSichtbarkeitSelect";
-import type { Dokument } from "~/domains/verfahren/entities/dokument/dokument.entity";
+import type { Dokument } from "~/domain/entities/dokument/dokument.entity";
 import type { ActionResult } from "~/utils/actionResult";
 
 type VerfahrenDokumentSichtbarkeitSelectProps = {
