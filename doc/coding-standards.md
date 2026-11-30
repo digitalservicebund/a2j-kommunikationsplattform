@@ -14,7 +14,7 @@ This document lists the conventions and patterns that should be followed when wo
 
 - Conversely, try avoiding purely presentational logic in `app/domain/` and co-locate it with component or route code instead.
 
-## Imports
+### Imports
 
 - When importing local modules, prefer our import aliases (`~/*`, `~tests/*`) over relative imports.
 
