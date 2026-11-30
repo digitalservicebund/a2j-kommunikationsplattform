@@ -8,7 +8,7 @@ export interface InputRadioGroupOption<T extends string> {
 }
 
 export interface InputRadioGroupProps<T extends string> {
-  // Prefix for the radio ids, which are derived as `${id}-${value}`
+  /** Prefix for the radio ids, which are derived as `${id}-${value}` */
   id: string;
   name: string;
   legend: string;
