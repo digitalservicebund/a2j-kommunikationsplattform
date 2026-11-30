@@ -22,6 +22,10 @@ import { Route } from "./+types/verfahren.neu";
 // this route requires users to be logged in
 export const middleware = [authMiddleware];
 
+// =============================================================================
+// Loader
+// =============================================================================
+
 export async function loader({ context }: Route.LoaderArgs) {
   const authSession = requireAuthSession(context, "loader");
   const { elemente: komplaGerichte } = await fetchGerichte(authSession);
@@ -32,6 +36,10 @@ export async function loader({ context }: Route.LoaderArgs) {
     gerichtOptions: buildGerichtAuswahlOptions(komplaGerichte, ZOV_GERICHTE),
   };
 }
+
+// =============================================================================
+// Component
+// =============================================================================
 
 export default function VerfahrenNeu({ loaderData }: Route.ComponentProps) {
   const t = useTranslations();

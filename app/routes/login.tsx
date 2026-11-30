@@ -12,6 +12,10 @@ import { useTranslations } from "~/services/translations/context";
 import { toRootRelativeURLString } from "~/utils/urls";
 import { Route } from "./+types/login";
 
+// =============================================================================
+// Loader
+// =============================================================================
+
 /**
  * Returns the URL that the app should redirect to after login, as passed
  * to the login page through the `next` query parameter. Cross-origin URLs
@@ -36,6 +40,10 @@ export async function loader({ request, url }: Route.LoaderArgs) {
 
   return data({ nextURL });
 }
+
+// =============================================================================
+// Component
+// =============================================================================
 
 export enum LoginStatus {
   LoggedOutAutomatically = LogoutType.Automatic,

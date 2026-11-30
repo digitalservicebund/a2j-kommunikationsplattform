@@ -29,6 +29,10 @@ import { Route } from "./+types/verfahren.neu.details";
 // this route requires users to be logged in
 export const middleware = [authMiddleware];
 
+// =============================================================================
+// Loader
+// =============================================================================
+
 export async function loader({ request, context }: Route.LoaderArgs) {
   const authSession = requireAuthSession(context, "loader");
   const verfahrenId = requireVerfahrenSearchParam(
@@ -49,6 +53,10 @@ export async function loader({ request, context }: Route.LoaderArgs) {
 
   return { verfahren };
 }
+
+// =============================================================================
+// Action
+// =============================================================================
 
 const VerfahrenDetailsInputSchema = z.object({
   subjectMatterOfTheProceedings: z.string().min(1, {
@@ -117,6 +125,10 @@ export async function action({ request, context }: Route.ActionArgs) {
     buildKlageeinreichungPath("beteiligte", { verfahren: verfahrenId }),
   );
 }
+
+// =============================================================================
+// Component
+// =============================================================================
 
 export default function VerfahrenNeuVerfahrendetails({
   loaderData,

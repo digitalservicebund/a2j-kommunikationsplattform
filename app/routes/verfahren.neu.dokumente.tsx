@@ -53,6 +53,10 @@ const UPLOAD_FAILED_PARAM = "uploadFehlgeschlagen";
 // this route requires users to be logged in
 export const middleware = [authMiddleware];
 
+// =============================================================================
+// Loader
+// =============================================================================
+
 // Only a SAFE-ID the user may act for can own the new Verfahren
 function readSafeIdSearchParam(
   searchParams: URLSearchParams,
@@ -106,6 +110,10 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     uploadFailed: false,
   };
 }
+
+// =============================================================================
+// Action
+// =============================================================================
 
 type FormActionContext = {
   authSession: AuthSession;
@@ -270,6 +278,10 @@ export const action = async ({ request, context }: Route.ActionArgs) => {
     invalidSubmissionResponse,
   );
 };
+
+// =============================================================================
+// Component
+// =============================================================================
 
 export default function VerfahrenNeuDokumente({
   loaderData,

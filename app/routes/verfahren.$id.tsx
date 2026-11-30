@@ -68,6 +68,10 @@ import {
 import { rethrowApiNotFoundAsRouteError } from "~/utils/apiError";
 import { dispatchFormAction } from "~/utils/dispatchFormAction";
 
+// =============================================================================
+// Loader
+// =============================================================================
+
 type LoaderData = {
   verfahren: Verfahren;
   gerichtInformation: GerichtInformation | null;
@@ -186,6 +190,10 @@ export const loader = async ({ context, params }: LoaderFunctionArgs) => {
     klageeinreichungBeleg,
   };
 };
+
+// =============================================================================
+// Action
+// =============================================================================
 
 type FormActionContext = {
   authSession: AuthSession;
@@ -396,6 +404,10 @@ export const action = async ({
     () => redirect(`/verfahren/${verfahrenId}`),
   );
 };
+
+// =============================================================================
+// Component
+// =============================================================================
 
 export default function VerfahrenId() {
   const {

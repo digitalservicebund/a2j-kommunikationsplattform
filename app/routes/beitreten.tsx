@@ -45,6 +45,10 @@ import { Route } from "./+types/beitreten";
 // This route requires users to be logged in
 export const middleware = [authMiddleware];
 
+// =============================================================================
+// Loader
+// =============================================================================
+
 /**
  * If a Betrittscode (a.k.a. "lift code") is passed to the route as a query
  * parameter, this loader validates it using the KomPla API and returns the
@@ -79,6 +83,10 @@ export async function loader({ url, context }: LoaderFunctionArgs) {
 
   return null;
 }
+
+// =============================================================================
+// Action
+// =============================================================================
 
 function buildActionInputSchema(authorizedForSafeIds: string[]) {
   return z.object({
@@ -120,6 +128,10 @@ export async function action({ request, context }: Route.ActionArgs) {
     );
   }
 }
+
+// =============================================================================
+// Component
+// =============================================================================
 
 export default function Beitreten({ loaderData }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
