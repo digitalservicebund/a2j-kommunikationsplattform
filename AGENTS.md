@@ -15,8 +15,16 @@ This repository contains the web application frontend for the _Kommunikationspla
 - Node.js as server runtime
 - [KERN UX](https://www.kern-ux.de/) design system and component library
 - Better Auth for authentication
+- Oxlint and Oxfmt for linting and auto-formatting
 - Vitest for unit tests
 - Playwright for end-to-end tests
+
+## Top Things to Remember
+
+- To run type checks: `npm run typecheck`
+- To run the linter (Oxlint): `npm run lint:check` (or `lint:fix` to auto-fix linter issues)
+- To fix formatting (Oxfmt): `npm run format:fix`
+- To run the unit tests: `npm test`
 
 ## Important Resources
 
