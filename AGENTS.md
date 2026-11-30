@@ -38,6 +38,8 @@ Consult the following documentation resources as appropriate for the task at han
 
 - [Development guide](./doc/development.md) for instructions for various development tasks, such as running the linter, tests, etc.
 
+- [Coding standards](./doc/coding-standards.md) for conventions and patterns to follow when coding
+
 - [Documentation guidelines](./doc/documentation-guidelines.md) for writing and reviewing project documentation.
 
 - [Documentation table of contents](./doc/README.md) to disover other documentation resources.
