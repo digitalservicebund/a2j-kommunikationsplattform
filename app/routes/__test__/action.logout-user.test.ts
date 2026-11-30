@@ -1,12 +1,12 @@
 import type { ActionFunctionArgs, RouterContextProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("~/services/auth/betterAuth.server", () => ({
+vi.mock("~/core/services/auth/betterAuth.server", () => ({
   auth: { api: { signOut: vi.fn() } },
 }));
 
-import { LogoutType } from "~/services/auth/auth.types.ts";
-import { auth } from "~/services/auth/betterAuth.server";
+import { LogoutType } from "~/core/services/auth/auth.types.ts";
+import { auth } from "~/core/services/auth/betterAuth.server";
 import { action } from "../action.logout-user";
 
 const testContext: Readonly<RouterContextProvider> = {

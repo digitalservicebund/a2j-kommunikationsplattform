@@ -2,7 +2,7 @@ import * as Sentry from "@sentry/react-router";
 import { startTransition, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
-import { initializeSentryOnClient } from "~/sentry";
+import { initializeSentryOnClient } from "~/core/services/sentry";
 
 initializeSentryOnClient();
 

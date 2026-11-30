@@ -1,0 +1,391 @@
+import { sortBy, without } from "es-toolkit";
+import {
+  ChangeEventHandler,
+  Fragment,
+  useCallback,
+  useMemo,
+  useState,
+} from "react";
+import { z } from "zod";
+import { useTranslations } from "~/core/translations/context";
+import {
+  Beteiligtenart,
+  BeteiligtenartSchema,
+} from "~/domain/entities/beteiligung";
+import { Kanzleiform } from "~/domain/entities/codelisten/kanzleiform";
+import { Rechtsform } from "~/domain/entities/codelisten/rechtsform";
+import {
+  ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
+  ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
+} from "~/domain/entities/codelisten/rollenbezeichnung";
+import FieldsetCard from "~/ui/components/FieldsetCard";
+import InputCheckbox from "~/ui/components/InputCheckbox";
+import InputRadioGroup, {
+  InputRadioGroupOption,
+} from "~/ui/components/InputRadioGroup";
+import InputSelect from "~/ui/components/InputSelect";
+import InputText from "~/ui/components/InputText";
+
+export const BeteiligungRolleFieldValuesSchema = z.object({
+  rollennummer: z.nullish(z.string()),
+  rollenbezeichnungCode: z.string(),
+  referenz: z.array(z.string()).default([]),
+  geschaeftszeichen: z.nullish(z.string()),
+});
+
+export type BeteiligungRolleFieldValues = z.infer<
+  typeof BeteiligungRolleFieldValuesSchema
+>;
+
+export const BeteiligungFieldValuesSchema = z.object({
+  id: z.nullish(z.string()),
+  beteiligtenart: BeteiligtenartSchema,
+  rollen: z.array(BeteiligungRolleFieldValuesSchema).default([]),
+  vorname: z.nullish(z.string().trim()),
+  nachname: z.nullish(z.string().trim()),
+  bezeichnung: z.nullish(z.string().trim()),
+  kanzleiformCode: z
+    .nullish(z.string().trim())
+    .transform((code) => code || null),
+  rechtsformCode: z
+    .nullish(z.string().trim())
+    .transform((code) => code || null),
+  strasse: z.nullish(z.string().trim()),
+  hausnummer: z.nullish(z.string().trim()),
+  postleitzahl: z.nullish(z.string().trim()),
+  ort: z.nullish(z.string().trim()),
+  email: z.nullish(z.string().trim()),
+  telefon: z.nullish(z.string().trim()),
+});
+
+export type BeteiligungFieldValues = z.infer<
+  typeof BeteiligungFieldValuesSchema
+>;
+
+export type ReferenceableParteiRolle = {
+  rollennummer: string;
+  rollenbezeichnungCode: string;
+};
+
+export type BeteiligungFieldsetProps = {
+  title: string;
+  beteiligungKey: number;
+  defaultValues: BeteiligungFieldValues;
+  kanzleiformen: Kanzleiform[];
+  rechtsformen: Rechtsform[];
+  errors?: Record<string, string[]>;
+  /**
+   * The Rollen of the Parteien on the same Seite as this Beteiligung. Used
+   * to render the checkboxes for selecting the Parteien represented by a
+   * Vertretung. Empty if the Beteiligung belongs to neither Seite.
+   */
+  referenceableParteiRollen: ReferenceableParteiRolle[];
+};
+
+export default function BeteiligungFieldset({
+  beteiligungKey,
+  title,
+  defaultValues,
+  kanzleiformen,
+  rechtsformen,
+  referenceableParteiRollen,
+  errors,
+}: Readonly<BeteiligungFieldsetProps>) {
+  const t = useTranslations();
+
+  const [beteiligtenart, setBeteiligtenart] = useState(
+    defaultValues.beteiligtenart,
+  );
+
+  const kanzleiformOptions = useMemo(
+    () =>
+      sortBy(
+        kanzleiformen.map((kanzleiform) => ({
+          value: kanzleiform.code,
+          label: kanzleiform.wert,
+        })),
+        ["label"],
+      ),
+    [kanzleiformen],
+  );
+  const rechtsformOptions = useMemo(
+    () =>
+      sortBy(
+        rechtsformen.map((rechtsform) => ({
+          value: rechtsform.code,
+          label: rechtsform.wert,
+        })),
+        ["label"],
+      ),
+    [rechtsformen],
+  );
+
+  const vertretungRolleIndex = defaultValues.rollen.findIndex(
+    (rolle) =>
+      rolle.rollenbezeichnungCode ===
+      ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
+  );
+  const vertretungRolle =
+    vertretungRolleIndex >= 0
+      ? defaultValues.rollen[vertretungRolleIndex]
+      : undefined;
+  const [vertretungReferenzen, setVertretungReferenzen] = useState(
+    vertretungRolle?.referenz ?? [],
+  );
+
+  const handleVertretungReferenzChange: ChangeEventHandler<HTMLInputElement> =
+    useCallback((event) => {
+      setVertretungReferenzen((referenzen) => {
+        if (event.target.checked) {
+          return [...referenzen, event.target.value];
+        } else {
+          return without(referenzen, event.target.value);
+        }
+      });
+    }, []);
+
+  // The input names follow the bracket-notation convention from the `qs`
+  // library (https://github.com/ljharb/qs#parsing-objects), which is used by
+  // the `/verfahren/neu/beteligte` action to parse the form data.
+
+  const inputName = (field: keyof BeteiligungFieldValues) =>
+    `beteiligungen[${beteiligungKey}][${field}]`;
+
+  const rolleInputName = (
+    index: number,
+    field: keyof BeteiligungRolleFieldValues,
+  ) => `${inputName("rollen")}[${index}][${field}]`;
+
+  const beteiligtenartOptions: InputRadioGroupOption<Beteiligtenart>[] = [
+    {
+      value: "natuerlichePerson",
+      label:
+        t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.options
+          .natuerlichePerson,
+    },
+    {
+      value: "organisation",
+      label:
+        t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.options
+          .organisation,
+    },
+  ];
+
+  return (
+    <FieldsetCard
+      title={title}
+      TitleComponent="h4"
+      className="self-stretch"
+      titleClassName="kern-label"
+    >
+      {/* Existing Beteiligung ID (if any) */}
+      {defaultValues.id && (
+        <input type="hidden" name={inputName("id")} value={defaultValues.id} />
+      )}
+
+      {/* Beteiligtenart */}
+      {beteiligtenart === "raKanzlei" ? (
+        <input
+          type="hidden"
+          name={inputName("beteiligtenart")}
+          value={beteiligtenart}
+        />
+      ) : (
+        <InputRadioGroup<Beteiligtenart>
+          id={inputName("beteiligtenart")}
+          name={inputName("beteiligtenart")}
+          legend={t.routes.verfahrenNeu.beteiligte.form.beteiligtenart.label}
+          options={beteiligtenartOptions}
+          value={beteiligtenart}
+          onChange={setBeteiligtenart}
+        />
+      )}
+
+      {/* Rollen */}
+      {defaultValues.rollen.map((rolle, index) => (
+        <Fragment key={rolle.rollennummer ?? index}>
+          {rolle.rollennummer && (
+            <input
+              type="hidden"
+              name={rolleInputName(index, "rollennummer")}
+              value={rolle.rollennummer}
+            />
+          )}
+          <input
+            type="hidden"
+            name={rolleInputName(index, "rollenbezeichnungCode")}
+            value={rolle.rollenbezeichnungCode}
+          />
+        </Fragment>
+      ))}
+
+      {/* Represented Parteien (if applicable) */}
+      {!!vertretungRolle && referenceableParteiRollen.length > 0 && (
+        <fieldset className="kern-fieldset">
+          <legend className="kern-label">
+            {t.routes.verfahrenNeu.beteiligte.form.vertretungReferenzen}
+          </legend>
+          <div className="kern-fieldset__body kern-fieldset__body--horizontal">
+            {referenceableParteiRollen.map((option, index) => {
+              const referenzArrayInputName =
+                rolleInputName(vertretungRolleIndex, "referenz") + "[]";
+
+              const parteiTranslations =
+                option.rollenbezeichnungCode ===
+                ROLLENBEZEICHNUNG_CODE_KLAEGERIN
+                  ? t.routes.verfahrenNeu.beteiligte.form.klagendePartei
+                  : t.routes.verfahrenNeu.beteiligte.form.beklagtePartei;
+
+              return (
+                <InputCheckbox
+                  key={option.rollennummer}
+                  id={`${referenzArrayInputName}-${option.rollennummer}`}
+                  name={referenzArrayInputName}
+                  label={parteiTranslations.title.replace(
+                    "{{number}}",
+                    String(index + 1),
+                  )}
+                  value={option.rollennummer}
+                  checked={vertretungReferenzen.includes(option.rollennummer)}
+                  onChange={handleVertretungReferenzChange}
+                />
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+
+      {/* Bezeichnung / Name */}
+      <div className="kern-gap-md flex w-full">
+        {beteiligtenart === "natuerlichePerson" ? (
+          <>
+            <InputText
+              key="vorname"
+              className="flex-1"
+              id={inputName("vorname")}
+              name={inputName("vorname")}
+              label={t.shared.form.labels.vorname}
+              defaultValue={defaultValues.vorname ?? ""}
+              errors={errors}
+            />
+            <InputText
+              className="flex-1"
+              id={inputName("nachname")}
+              name={inputName("nachname")}
+              label={t.shared.form.labels.nachname}
+              required
+              defaultValue={defaultValues.nachname ?? ""}
+              errors={errors}
+            />
+          </>
+        ) : (
+          <>
+            <InputText
+              key="bezeichnung"
+              className="flex-1"
+              id={inputName("bezeichnung")}
+              name={inputName("bezeichnung")}
+              label={t.shared.form.labels.bezeichnung}
+              required
+              defaultValue={defaultValues.bezeichnung ?? ""}
+              errors={errors}
+            />
+          </>
+        )}
+      </div>
+
+      {/* Kanzlei-Specific Fields */}
+      {beteiligtenart === "raKanzlei" && (
+        <div className="kern-gap-md flex w-full">
+          <InputSelect
+            className="flex-1"
+            id={inputName("kanzleiformCode")}
+            name={inputName("kanzleiformCode")}
+            label={t.routes.verfahrenNeu.beteiligte.form.kanzleiform}
+            required
+            options={kanzleiformOptions}
+            placeholder={t.shared.form.select.placeholder}
+            defaultValue={defaultValues.kanzleiformCode ?? undefined}
+          />
+          <InputSelect
+            className="flex-1"
+            id={inputName("rechtsformCode")}
+            name={inputName("rechtsformCode")}
+            label={t.routes.verfahrenNeu.beteiligte.form.rechtsform}
+            options={rechtsformOptions}
+            placeholder={t.shared.form.select.placeholder}
+            defaultValue={defaultValues.rechtsformCode ?? undefined}
+          />
+          <InputText
+            className="flex-1"
+            id={rolleInputName(vertretungRolleIndex, "geschaeftszeichen")}
+            name={rolleInputName(vertretungRolleIndex, "geschaeftszeichen")}
+            label={t.routes.verfahrenNeu.beteiligte.form.geschaeftszeichen}
+            defaultValue={vertretungRolle?.geschaeftszeichen ?? undefined}
+          />
+        </div>
+      )}
+
+      {/* Address */}
+      <div className="kern-gap-md flex w-full">
+        <InputText
+          className="flex-2"
+          label={t.shared.form.labels.strasse}
+          id={inputName("strasse")}
+          name={inputName("strasse")}
+          defaultValue={defaultValues.strasse ?? ""}
+          errors={errors}
+        />
+        <InputText
+          className="flex-1"
+          label={t.shared.form.labels.hausnummer}
+          id={inputName("hausnummer")}
+          name={inputName("hausnummer")}
+          defaultValue={defaultValues.hausnummer ?? ""}
+          errors={errors}
+        />
+      </div>
+      <div className="kern-gap-md flex w-full">
+        <InputText
+          className="flex-1"
+          label={t.shared.form.labels.postleitzahl}
+          id={inputName("postleitzahl")}
+          name={inputName("postleitzahl")}
+          inputMode="numeric"
+          defaultValue={defaultValues.postleitzahl ?? ""}
+          errors={errors}
+        />
+        <InputText
+          className="flex-2"
+          label={t.shared.form.labels.ort}
+          id={inputName("ort")}
+          name={inputName("ort")}
+          defaultValue={defaultValues.ort ?? ""}
+          errors={errors}
+        />
+      </div>
+
+      {/* Communication */}
+      <div className="kern-gap-md flex w-full">
+        <InputText
+          className="flex-1"
+          label={t.shared.form.labels.email}
+          id={inputName("email")}
+          name={inputName("email")}
+          type="email"
+          defaultValue={defaultValues.email ?? ""}
+          errors={errors}
+        />
+        <InputText
+          className="flex-1"
+          label={t.shared.form.labels.telefon}
+          id={inputName("telefon")}
+          name={inputName("telefon")}
+          type="tel"
+          defaultValue={defaultValues.telefon ?? ""}
+          errors={errors}
+        />
+      </div>
+    </FieldsetCard>
+  );
+}

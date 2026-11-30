@@ -1,4 +1,4 @@
-import { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import { Einreichung } from "~/domain/entities/einreichung";
 
 /**
  * Returns true if the passed Einreichung status implies that the Einreichung

@@ -3,7 +3,7 @@ import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung";
 import generateRollennummer from "../generateRollennummer";
 
 describe("generateRollennummer", () => {

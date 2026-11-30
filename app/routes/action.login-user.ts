@@ -4,10 +4,10 @@ import {
   AuthProvider,
   LoginError,
   LoginType,
-} from "~/services/auth/auth.types";
-import { auth } from "~/services/auth/betterAuth.server";
-import { parseActionFormData } from "~/utils/actionInput";
-import { isSameOriginURL } from "~/utils/urls";
+} from "~/core/services/auth/auth.types";
+import { auth } from "~/core/services/auth/betterAuth.server";
+import { isSameOriginURL } from "~/core/utils/urls";
+import { parseActionFormData } from "~/routes/helpers/actionInput";
 import { Route } from "./+types/action.login-user";
 
 const errorStatusByProvider: Record<

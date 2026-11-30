@@ -1,23 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchBelege } from "~/domain/infrastructure/repositories/belegRepository.server";
-import { fetchDokumente } from "~/domain/infrastructure/repositories/dokumentRepository.server";
+import { fetchBelege } from "~/domain/repositories/belegRepository.server";
+import { fetchDokumente } from "~/domain/repositories/dokumentRepository.server";
 import {
   fetchEinreichungById,
   submitEinreichungen,
-} from "~/domain/infrastructure/repositories/einreichungRepository.server";
+} from "~/domain/repositories/einreichungRepository.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import { makeBeleg } from "~tests/utils/factories/beleg";
 import { makeDokument } from "~tests/utils/factories/dokument";
 import { makeEinreichung } from "~tests/utils/factories/einreichung";
 import submitEinreichungIfNeeded from "../submitEinreichungIfNeeded.server";
 
-vi.mock(import("~/domain/infrastructure/repositories/belegRepository.server"));
-vi.mock(
-  import("~/domain/infrastructure/repositories/dokumentRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/einreichungRepository.server"),
-);
+vi.mock(import("~/domain/repositories/belegRepository.server"));
+vi.mock(import("~/domain/repositories/dokumentRepository.server"));
+vi.mock(import("~/domain/repositories/einreichungRepository.server"));
 
 const options = { verfahrenId: "v-1", einreichungId: "e-1" };
 

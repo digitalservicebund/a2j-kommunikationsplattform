@@ -1,15 +1,15 @@
 import { data, Form, redirect, useSearchParams } from "react-router";
-import Button from "~/components/Button";
-import Icon from "~/components/Icon";
-import { PageMetadata } from "~/components/PageMetadata";
 import {
   LoginError,
   LoginType,
   LogoutType,
-} from "~/services/auth/auth.types.ts";
-import { getAuthSession } from "~/services/auth/authSession.server";
-import { useTranslations } from "~/services/translations/context";
-import { toRootRelativeURLString } from "~/utils/urls";
+} from "~/core/services/auth/auth.types.ts";
+import { getAuthSession } from "~/core/services/auth/authSession.server";
+import { useTranslations } from "~/core/translations/context";
+import { toRootRelativeURLString } from "~/core/utils/urls";
+import Button from "~/ui/components/Button";
+import Icon from "~/ui/components/Icon";
+import { PageMetadata } from "~/ui/components/PageMetadata";
 import { Route } from "./+types/login";
 
 // =============================================================================

@@ -1,0 +1,95 @@
+import { useEffect } from "react";
+import { useFetcher } from "react-router";
+import { useTranslations } from "~/core/translations/context";
+import type { Beleg } from "~/domain/entities/beleg";
+import type { ActionResult } from "~/routes/helpers/actionResult";
+import Button from "~/ui/components/Button";
+import Icon from "~/ui/components/Icon";
+
+type DownloadBelegActionResult = {
+  downloadUrl: string;
+};
+
+export default function VerfahrenBelegStatusAlert({
+  beleg,
+}: Readonly<{ beleg: Beleg }>) {
+  const { routes, shared } = useTranslations();
+  const downloadFetcher = useFetcher<ActionResult<DownloadBelegActionResult>>();
+  const isDownloading = downloadFetcher.state !== "idle";
+
+  useEffect(() => {
+    if (downloadFetcher.data?.status === "success") {
+      globalThis.location.href = downloadFetcher.data.data.downloadUrl;
+    }
+  }, [downloadFetcher.data]);
+
+  const handleDownload = () => {
+    void downloadFetcher.submit(
+      { formType: "download-beleg", belegId: beleg.id },
+      { method: "post" },
+    );
+  };
+
+  const typeClass = {
+    ERSTELLT: "kern-alert--success",
+    IN_BEARBEITUNG: "kern-alert--info",
+  }[beleg.status];
+
+  const icon = (
+    {
+      ERSTELLT: "success",
+      IN_BEARBEITUNG: "info",
+    } as const
+  )[beleg.status];
+
+  const timeStamp = new Date(beleg.erstelltAm).toLocaleDateString();
+  const timeMessage = `Eingang: ${timeStamp}`;
+  const belegPendingMessage = (
+    <div className="flex flex-col space-y-(--kern-metric-space-default)">
+      <span>
+        {routes.verfahrenId.draftKlageeinreichung.belegStatus.pending.copy}
+      </span>
+      <span>{`${timeMessage} · Aktenzeichen folgt mit der Bestätigung`}</span>
+    </div>
+  );
+  const belegReadyMessage = (
+    <div className="flex flex-col space-y-(--kern-metric-space-default)">
+      <span>
+        {routes.verfahrenId.draftKlageeinreichung.belegStatus.ready.copy}
+      </span>
+      <span>{timeMessage}</span>
+      <div className="flex items-center justify-start space-x-(--kern-metric-space-default)">
+        <Button
+          type="button"
+          appearance="primary"
+          disabled={isDownloading}
+          onClick={handleDownload}
+          label={
+            isDownloading
+              ? shared.loading
+              : routes.verfahrenId.draftKlageeinreichung.belegStatus.ready
+                  .buttonLabelDownloadConfirmation
+          }
+        />
+      </div>
+    </div>
+  );
+
+  const isBelegReady = beleg.status === "ERSTELLT";
+  const belegTitle = isBelegReady
+    ? routes.verfahrenId.draftKlageeinreichung.belegStatus.ready.headline
+    : routes.verfahrenId.draftKlageeinreichung.belegStatus.pending.headline;
+  const belegMessage = isBelegReady ? belegReadyMessage : belegPendingMessage;
+
+  return (
+    <div className={`kern-alert ${typeClass}`} role="alert">
+      <div className="kern-alert__header">
+        <Icon name={icon} />
+        <span className="kern-title">{belegTitle}</span>
+      </div>
+      <div className="kern-alert__body">
+        <div className="kern-body">{belegMessage}</div>
+      </div>
+    </div>
+  );
+}

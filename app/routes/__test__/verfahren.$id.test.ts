@@ -1,28 +1,24 @@
 import type { ActionFunctionArgs } from "react-router";
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import { ApiError } from "~/api/utils/apiError";
+import type { Einreichung } from "~/domain/entities/einreichung";
+import {
+  deleteEinreichung,
+  fetchEinreichungById,
+} from "~/domain/repositories/einreichungRepository.server";
+import { deleteVerfahren } from "~/domain/repositories/verfahrenRepository.server";
 import {
   handleDokumentDelete,
   handleDokumentSichtbarkeit,
   handleDokumentUpload,
-} from "~/domain/application/einreichungDokumentActions.server";
-import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
-import {
-  deleteEinreichung,
-  fetchEinreichungById,
-} from "~/domain/infrastructure/repositories/einreichungRepository.server";
-import { deleteVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
-import { ApiError } from "~/utils/apiError";
+} from "~/routes/helpers/einreichungDokumentActions.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import { makeEinreichung } from "~tests/utils/factories/einreichung";
 
-vi.mock(import("~/domain/application/einreichungDokumentActions.server"));
-vi.mock(
-  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/einreichungRepository.server"),
-);
-vi.mock(import("~/middleware/auth.server"), () => ({
+vi.mock(import("~/routes/helpers/einreichungDokumentActions.server"));
+vi.mock(import("~/domain/repositories/verfahrenRepository.server"));
+vi.mock(import("~/domain/repositories/einreichungRepository.server"));
+vi.mock(import("~/routes/middleware/auth.server"), () => ({
   authContext: {},
   authMiddleware: vi.fn(),
 }));

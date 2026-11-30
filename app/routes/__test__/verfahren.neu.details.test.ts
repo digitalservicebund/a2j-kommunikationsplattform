@@ -1,11 +1,11 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import loadVerfahrenEinreichungBundle from "~/domain/application/loadVerfahrenEinreichungBundle.server";
-import { fetchLatestBelegForEinreichung } from "~/domain/infrastructure/repositories/belegRepository.server";
+import { fetchLatestBelegForEinreichung } from "~/domain/repositories/belegRepository.server";
 import {
   fetchVerfahrenById,
   updateVerfahren,
-} from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+} from "~/domain/repositories/verfahrenRepository.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import {
   makeNatuerlichePersonBeteiligung,
@@ -16,12 +16,10 @@ import { makeEinreichungWithValidierungsstatusDetails } from "~tests/utils/facto
 import { makeGericht } from "~tests/utils/factories/gericht";
 import { makeVerfahren } from "~tests/utils/factories/verfahren";
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
-);
+vi.mock(import("~/domain/repositories/verfahrenRepository.server"));
 vi.mock(import("~/domain/application/loadVerfahrenEinreichungBundle.server"));
-vi.mock(import("~/domain/infrastructure/repositories/belegRepository.server"));
-vi.mock(import("~/middleware/auth.server"), () => ({
+vi.mock(import("~/domain/repositories/belegRepository.server"));
+vi.mock(import("~/routes/middleware/auth.server"), () => ({
   authContext: {},
   authMiddleware: vi.fn(),
 }));

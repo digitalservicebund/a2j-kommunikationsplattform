@@ -1,11 +1,11 @@
 import { RouterContextProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("~/services/auth/betterAuth.server", () => ({
+vi.mock("~/core/services/auth/betterAuth.server", () => ({
   auth: { api: { signInSocial: vi.fn() } },
 }));
 
-vi.mock(import("~/config/config"), () => ({
+vi.mock(import("~/core/config/config"), () => ({
   config: vi.fn(() => ({
     ENVIRONMENT: "development",
     LOG_LEVEL: "info",
@@ -13,10 +13,10 @@ vi.mock(import("~/config/config"), () => ({
   })),
 }));
 
-import { config } from "~/config/config";
+import { config } from "~/core/config/config";
+import { LoginType } from "~/core/services/auth/auth.types.ts";
+import { auth } from "~/core/services/auth/betterAuth.server";
 import { action } from "~/routes/action.login-user";
-import { LoginType } from "~/services/auth/auth.types.ts";
-import { auth } from "~/services/auth/betterAuth.server";
 
 describe("/action/login-user action", () => {
   beforeEach(() => {

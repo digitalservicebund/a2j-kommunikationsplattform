@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { createCodelisteSchema } from "./codeliste.entity";
-import { CodeWertSchema } from "./codeWert.entity";
+import { createCodelisteSchema } from "./codeliste";
+import { CodeWertSchema } from "./codeWert";
 
 /**
  * Schema for {@link Telekommunikationsart}.

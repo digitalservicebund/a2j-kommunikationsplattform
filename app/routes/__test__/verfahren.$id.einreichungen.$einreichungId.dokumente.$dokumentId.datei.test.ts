@@ -1,14 +1,12 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchDokumentDatei } from "~/domain/infrastructure/repositories/dokumentRepository.server";
-import { ApiError } from "~/utils/apiError";
+import { ApiError } from "~/api/utils/apiError";
+import { fetchDokumentDatei } from "~/domain/repositories/dokumentRepository.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/dokumentRepository.server"),
-);
+vi.mock(import("~/domain/repositories/dokumentRepository.server"));
 
-vi.mock(import("~/middleware/auth.server"), () => ({
+vi.mock(import("~/routes/middleware/auth.server"), () => ({
   authContext: {},
   authMiddleware: vi.fn(),
 }));

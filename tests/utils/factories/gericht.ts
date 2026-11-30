@@ -1,4 +1,4 @@
-import { Gericht } from "~/domain/entities/codelisten/gericht.entity";
+import { Gericht } from "~/domain/entities/codelisten/gericht";
 
 export function makeGericht(params?: Partial<Gericht>): Gericht {
   return {

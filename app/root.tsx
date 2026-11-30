@@ -11,21 +11,21 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-import ErrorBox from "~/components/ErrorBox";
-import { useFocusHeadingOnNavigation } from "~/components/hooks/useFocusHeadingOnNavigation";
-import Footer from "~/components/layout/Footer";
-import Header from "~/components/layout/Header";
-import { LogoutInactiveUserWrapper } from "~/components/LogoutInactiveUserWrapper";
-import { config } from "~/config/config";
-import { getAuthSession } from "~/services/auth/authSession.server";
-import { buildErrorContent } from "~/services/error/buildErrorContent";
-import { useNonce } from "~/services/security/nonce";
-import { dictionaries } from "~/services/translations";
-import { TranslationsContext } from "~/services/translations/context";
-import de from "~/services/translations/de";
+import { config } from "~/core/config/config";
+import { getAuthSession } from "~/core/services/auth/authSession.server";
+import { useNonce } from "~/core/services/security/nonce";
+import { dictionaries } from "~/core/translations";
+import { TranslationsContext } from "~/core/translations/context";
+import de from "~/core/translations/de";
+import ErrorBox from "~/ui/components/ErrorBox";
+import Footer from "~/ui/components/layout/Footer";
+import Header from "~/ui/components/layout/Header";
+import { LogoutInactiveUserWrapper } from "~/ui/components/LogoutInactiveUserWrapper";
+import { buildErrorContent } from "~/ui/helpers/buildErrorContent";
+import { useFocusHeadingOnNavigation } from "~/ui/hooks/useFocusHeadingOnNavigation";
 import type { Route } from "./+types/root";
-import { Breadcrumb } from "./components/breadcrumb/Breadcrumb";
-import styles from "./styles.css?url";
+import { Breadcrumb } from "./ui/components/breadcrumb/Breadcrumb";
+import styles from "./ui/stylesheets/styles.css?url";
 
 export { headers } from "./rootHeaders";
 export type RootLoader = typeof loader;

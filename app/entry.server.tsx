@@ -11,12 +11,12 @@ import {
   RouterContextProvider,
   ServerRouter,
 } from "react-router";
-import { config } from "~/config/config";
-import { getCspHeader } from "~/services/security/cspHeader.server";
-import { NonceContext } from "~/services/security/nonce";
-import { generateNonce } from "~/services/security/nonce.server";
-import { logger } from "~/utils/logger.server";
-import { originFromUrlString } from "~/utils/originFromUrlString";
+import { config } from "~/core/config/config";
+import { logger } from "~/core/services/logger.server";
+import { getCspHeader } from "~/core/services/security/cspHeader.server";
+import { NonceContext } from "~/core/services/security/nonce";
+import { generateNonce } from "~/core/services/security/nonce.server";
+import { originFromUrlString } from "~/core/utils/originFromUrlString";
 
 // =============================================================================
 // NOTE: Based on the default `entry.server.tsx` as of react-router v8.3.1:

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import React from "react";
-import { dictionaries, Locale } from "~/services/translations";
-import { TranslationsProvider } from "~/services/translations/context";
+import { dictionaries, Locale } from "~/core/translations";
+import { TranslationsProvider } from "~/core/translations/context";
 
 const TEST_LOCALE: Locale = "de";
 

@@ -1,6 +1,6 @@
-import Alert from "~/components/Alert";
-import ContentPage from "~/components/ContentPage";
-import { useTranslations } from "~/services/translations/context";
+import { useTranslations } from "~/core/translations/context";
+import Alert from "~/ui/components/Alert";
+import ContentPage from "~/ui/components/ContentPage";
 
 export default function HilfeUndKontaktPage() {
   const { alerts, routes } = useTranslations();

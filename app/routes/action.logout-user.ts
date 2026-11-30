@@ -1,9 +1,9 @@
 import { redirect, type ActionFunctionArgs } from "react-router";
 import { z } from "zod";
+import { LogoutType } from "~/core/services/auth/auth.types.ts";
+import { auth } from "~/core/services/auth/betterAuth.server";
+import { parseActionFormData } from "~/routes/helpers/actionInput";
 import { LoginStatus } from "~/routes/login";
-import { LogoutType } from "~/services/auth/auth.types.ts";
-import { auth } from "~/services/auth/betterAuth.server";
-import { parseActionFormData } from "~/utils/actionInput";
 
 const logoutTypeToLoginStatus: Record<LogoutType, LoginStatus> = {
   [LogoutType.Automatic]: LoginStatus.LoggedOutAutomatically,

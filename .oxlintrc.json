@@ -33,7 +33,113 @@
       "rules": {
         "typescript/no-unsafe-type-assertion": "off"
       }
+    },
+
+    // Layer dependency rules (see doc/adr/0011-revised-codebase-structure.md).
+    // Note that these only catch imports using the `~/` path alias.
+    {
+      "files": ["app/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "warn",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "~/api",
+                  "~/api/**",
+                  "~/domain",
+                  "~/domain/**",
+                  "~/ui",
+                  "~/ui/**",
+                  "~/routes",
+                  "~/routes/**"
+                ],
+                "message": "The core layer (app/core/) must not depend on any other layer. Keep core code generic; move domain-, API-, UI- or route-specific code into the respective layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    // TODO: Uncomment the rule below and fix the remaining layer  violations
+    // {
+    //   "files": ["app/api/**"],
+    //   "rules": {
+    //     "no-restricted-imports": [
+    //       "warn",
+    //       {
+    //         "patterns": [
+    //           {
+    //             "group": [
+    //               "~/domain",
+    //               "~/domain/**",
+    //               "~/ui",
+    //               "~/ui/**",
+    //               "~/routes",
+    //               "~/routes/**"
+    //             ],
+    //             "message": "The API client layer (app/api/) may only access the core layer (app/core/). Map API data to domain entities in the domain layer (e.g., in repositories) instead."
+    //           }
+    //         ]
+    //       }
+    //     ]
+    //   }
+    // }
+    {
+      "files": ["app/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "warn",
+          {
+            "patterns": [
+              {
+                "group": ["~/ui", "~/ui/**", "~/routes", "~/routes/**"],
+                "message": "The domain layer (app/domain/) may only access the core (app/core/) and API client (app/api/) layers. Move presentation logic into app/ui/ and route-specific logic into app/routes/."
+              }
+            ]
+          }
+        ]
+      }
     }
+    // TODO: Uncomment the rule below and fix the remaining layer violations
+    // {
+    //   "files": ["app/ui/**"],
+    //   "rules": {
+    //     "no-restricted-imports": [
+    //       "warn",
+    //       {
+    //         "patterns": [
+    //           {
+    //             "group": ["~/api", "~/api/**"],
+    //             "message": "The UI layer (app/ui/) must not access the API client layer (app/api/) directly. Use domain entities and operations from app/domain/ instead."
+    //           },
+    //           {
+    //             "group": ["~/routes", "~/routes/**"],
+    //             "message": "The UI layer (app/ui/) must not depend on the routes layer (app/routes/). Pass route data to components via props, or move shared code into app/ui/ or app/domain/."
+    //           }
+    //         ]
+    //       }
+    //     ]
+    //   }
+    // }
+    // TODO: Uncomment the rule below and fix the remaining layer  violations
+    // {
+    //   "files": ["app/routes/**"],
+    //   "rules": {
+    //     "no-restricted-imports": [
+    //       "warn",
+    //       {
+    //         "patterns": [
+    //           {
+    //             "group": ["~/api", "~/api/**"],
+    //             "message": "The routes layer (app/routes/) must not access the API client layer (app/api/) directly. Use domain entities and operations from app/domain/ instead."
+    //           }
+    //         ]
+    //       }
+    //     ]
+    //   }
+    // }
   ],
 
   "rules": {

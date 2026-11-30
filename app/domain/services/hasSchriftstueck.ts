@@ -1,4 +1,4 @@
-import type { DokumentType } from "~/domain/entities/dokument/dokument.entity";
+import type { DokumentType } from "~/domain/entities/dokument";
 
 // Every Einreichung needs its Schriftstück before it can be submitted
 export default function hasSchriftstueck(

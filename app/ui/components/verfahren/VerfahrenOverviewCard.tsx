@@ -1,0 +1,102 @@
+import { GerichtInformation } from "~/api/schemas/gerichtInformation";
+import { useTranslations } from "~/core/translations/context";
+import type { Verfahren } from "~/domain/application/loadVerfahrenEinreichungBundle.server";
+import {
+  ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
+  ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
+} from "~/domain/entities/codelisten/rollenbezeichnung";
+import DeleteButton from "~/ui/components/DeleteButton.tsx";
+import { buildBeteiligteSummaryItems } from "~/ui/components/verfahren/presentation/buildBeteiligteSummaryItems";
+import { NOT_AVAILABLE_LABEL } from "~/ui/components/verfahren/presentation/placeholders";
+import VerfahrenBriefSummaryOfBeteiligte from "~/ui/components/verfahren/VerfahrenBriefSummaryOfBeteiligte";
+import VerfahrenBriefSummaryOfGericht from "~/ui/components/verfahren/VerfahrenBriefSummaryOfGericht.static";
+import VerfahrenStatusBadge from "~/ui/components/verfahren/VerfahrenStatusBadge.static";
+import { getVerfahrenDisplayName } from "./presentation/verfahrenDisplayName";
+
+export const DELETE_VERFAHREN_FORM_TYPE = "delete-verfahren";
+
+type VerfahrenOverviewCardProps = {
+  verfahren: Verfahren;
+  gerichtInformation: GerichtInformation | null;
+  isDraft: boolean;
+};
+
+export default function VerfahrenOverviewCard({
+  verfahren,
+  gerichtInformation,
+  isDraft,
+}: Readonly<VerfahrenOverviewCardProps>) {
+  const t = useTranslations();
+
+  const klaegerinnenSummary = buildBeteiligteSummaryItems(
+    verfahren.beteiligungen ?? [],
+    ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
+  );
+  const beklagteSummary = buildBeteiligteSummaryItems(
+    verfahren.beteiligungen ?? [],
+    ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
+  );
+
+  const gerichtBankverbindung = gerichtInformation?.bankverbindungen[0];
+
+  return (
+    <div className="kern-card" data-testid="verfahren-overview-card">
+      <div className="kern-card__container">
+        <div className="algin-start kern-gap-md flex w-full flex-wrap items-start">
+          <div className="flex-1">
+            <h1 className="kern-heading-medium">
+              {getVerfahrenDisplayName(verfahren)}
+            </h1>
+            <div className="align-center kern-body kern-body--muted kern-gap-sm flex flex-wrap">
+              <span>
+                {verfahren.aktenzeichenGericht ??
+                  t.routes.verfahrenId.draftKlageeinreichung.summary
+                    .aktenzeichen}
+              </span>
+              <span>·</span>
+              <span>
+                {verfahren.gericht?.wert ??
+                  t.routes.verfahrenId.draftKlageeinreichung.summary.gericht}
+              </span>
+              <span>·</span>
+              <span>
+                {verfahren.verfahrensgegenstand ?? NOT_AVAILABLE_LABEL}
+              </span>
+            </div>
+          </div>
+          <div className="kern-gap-md flex flex-wrap items-center">
+            <VerfahrenStatusBadge status={verfahren.status} />
+            {isDraft && (
+              <DeleteButton
+                formType={DELETE_VERFAHREN_FORM_TYPE}
+                title={t.routes.verfahrenId.deleteVerfahren.title}
+                message={t.routes.verfahrenId.deleteVerfahren.message}
+              />
+            )}
+          </div>
+        </div>
+        <div className="kern-gap-md grid w-full grid-cols-1 md:grid-cols-3">
+          <VerfahrenBriefSummaryOfBeteiligte
+            notAvailableLabel={NOT_AVAILABLE_LABEL}
+            title={t.shared.beteiligte.klaegerLabel}
+            beteiligte={klaegerinnenSummary}
+            fallbackLabel={t.shared.beteiligte.fallbackLabel}
+          />
+          <VerfahrenBriefSummaryOfBeteiligte
+            notAvailableLabel={NOT_AVAILABLE_LABEL}
+            title={t.shared.beteiligte.beklagteLabel}
+            beteiligte={beklagteSummary}
+            fallbackLabel={t.shared.beteiligte.fallbackLabel}
+          />
+          <VerfahrenBriefSummaryOfGericht
+            title={t.shared.gericht.briefSummaryTitle}
+            gericht={verfahren.gericht?.wert ?? null}
+            aktenzeichen={verfahren.aktenzeichenGericht}
+            kontoinhaber={gerichtBankverbindung?.kontoinhaber ?? null}
+            iban={gerichtBankverbindung?.iban ?? null}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

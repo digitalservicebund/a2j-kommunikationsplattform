@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import type { Einreichung } from "~/domain/entities/einreichung";
 import findEinreichungDraft, {
   sortEinreichungenNewestFirst,
   isEinreichungDraft,

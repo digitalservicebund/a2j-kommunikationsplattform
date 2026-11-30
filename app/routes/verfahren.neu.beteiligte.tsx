@@ -1,43 +1,36 @@
 import { useEffect, useRef } from "react";
 import { Form, Link, redirect, useNavigation } from "react-router";
 import { z } from "zod";
-import Alert from "~/components/Alert";
-import Button from "~/components/Button";
-import { PageMetadata } from "~/components/PageMetadata";
-import Progress from "~/components/Progress";
-import {
-  BeteiligungFieldValues,
-  BeteiligungFieldValuesSchema,
-} from "~/components/verfahren/beteiligte/BeteiligungFieldset";
-import VerfahrenCreationBeteiligungenForm from "~/components/verfahren/beteiligte/VerfahrenCreationBeteiligungenForm";
-import VerfahrenLoader from "~/components/verfahren/VerfahrenLoader.static";
-import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
-import loadKlageeinreichungDraft from "~/domain/application/loadKlageeinreichungDraft.server";
-import { requireAuthSession } from "~/domain/application/routeContext.server";
-import { requireVerfahrenSearchParam } from "~/domain/application/verfahrenSearchParam.server";
-import { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
+import { buildKlageeinreichungPath } from "~/core/config/klageeinreichungRoutes";
+import { logger } from "~/core/services/logger.server";
+import { useTranslations } from "~/core/translations/context";
+import de from "~/core/translations/de";
+import { Beteiligung } from "~/domain/entities/beteiligung";
 import {
   Anschriftstyp,
   ANSCHRIFTSTYP_CODE_DIENST_GESCHAEFTSANSCHRIFT,
   ANSCHRIFTSTYP_CODE_PRIVATANSCHRIFT,
-} from "~/domain/entities/codelisten/anschriftstyp.entity";
-import { Kanzleiform } from "~/domain/entities/codelisten/kanzleiform.entity";
-import { Rechtsform } from "~/domain/entities/codelisten/rechtsform.entity";
+} from "~/domain/entities/codelisten/anschriftstyp";
+import { Kanzleiform } from "~/domain/entities/codelisten/kanzleiform";
+import { Rechtsform } from "~/domain/entities/codelisten/rechtsform";
 import {
   Rollenbezeichnung,
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung";
 import {
   Staat,
   STAAT_CODE_DEUTSCHLAND,
-} from "~/domain/entities/codelisten/staat.entity";
+} from "~/domain/entities/codelisten/staat";
 import {
   Telekommunikationsart,
   TELEKOMMUNIKATIONSART_CODE_EMAIL,
   TELEKOMMUNIKATIONSART_CODE_MOBILTELEFON,
 } from "~/domain/entities/codelisten/telekommunikationsart";
+import { AnschriftInput } from "~/domain/repositories/schemas/anschriftInput";
+import { BeteiligungInput } from "~/domain/repositories/schemas/beteiligungInput";
+import { VerfahrenAendernInputSchema } from "~/domain/repositories/schemas/verfahrenAendernInput";
 import {
   fetchAnschriftstypen,
   fetchKanzleiformen,
@@ -45,19 +38,26 @@ import {
   fetchRollenbezeichnungen,
   fetchStaaten,
   fetchTelekommunikationsarten,
-} from "~/domain/infrastructure/repositories/stammdatenRepository.server";
-import { updateVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
-import { AnschriftInput } from "~/domain/infrastructure/schemas/requests/anschrift.input.schema";
-import { BeteiligungInput } from "~/domain/infrastructure/schemas/requests/beteiligung.input.schema";
-import { VerfahrenAendernInputSchema } from "~/domain/infrastructure/schemas/requests/verfahrenAendern.input.schema";
+} from "~/domain/repositories/stammdatenRepository.server";
+import { updateVerfahren } from "~/domain/repositories/verfahrenRepository.server";
 import { buildBeteiligungInputFromBeteiligung } from "~/domain/services/buildBeteiligungenInputFromVerfahren";
 import resolveCodeWertId from "~/domain/services/resolveCodeWertId";
-import { authMiddleware } from "~/middleware/auth.server";
-import { useTranslations } from "~/services/translations/context";
-import de from "~/services/translations/de";
-import { safeParseActionFormData } from "~/utils/actionInput";
-import { actionResultFromApiError } from "~/utils/actionResult";
-import { logger } from "~/utils/logger.server";
+import { safeParseActionFormData } from "~/routes/helpers/actionInput";
+import { actionResultFromApiError } from "~/routes/helpers/actionResult";
+import loadKlageeinreichungDraft from "~/routes/helpers/loadKlageeinreichungDraft.server";
+import { requireAuthSession } from "~/routes/helpers/routeContext.server";
+import { requireVerfahrenSearchParam } from "~/routes/helpers/verfahrenSearchParam.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
+import Alert from "~/ui/components/Alert";
+import Button from "~/ui/components/Button";
+import { PageMetadata } from "~/ui/components/PageMetadata";
+import Progress from "~/ui/components/Progress";
+import {
+  BeteiligungFieldValues,
+  BeteiligungFieldValuesSchema,
+} from "~/ui/components/verfahren/beteiligte/BeteiligungFieldset";
+import VerfahrenCreationBeteiligungenForm from "~/ui/components/verfahren/beteiligte/VerfahrenCreationBeteiligungenForm";
+import VerfahrenLoader from "~/ui/components/verfahren/VerfahrenLoader.static";
 import { Route } from "./+types/verfahren.neu.beteiligte";
 
 // this route requires users to be logged in

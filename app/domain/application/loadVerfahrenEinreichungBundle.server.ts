@@ -1,9 +1,9 @@
-import type { Dokument } from "~/domain/entities/dokument/dokument.entity";
-import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
-import type { Validierungsstatus } from "~/domain/entities/validierungsstatus/validierungsstatus.entity";
-import type { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
+import { AuthSession } from "~/core/services/auth/auth.types";
+import type { Dokument } from "~/domain/entities/dokument";
+import type { Einreichung } from "~/domain/entities/einreichung";
+import type { Validierungsstatus } from "~/domain/entities/validierungsstatus";
+import type { Verfahren } from "~/domain/entities/verfahren";
 import isKlageeinreichung from "~/domain/services/isKlageeinreichung";
-import { AuthSession } from "~/services/auth/auth.types";
 import loadVerfahrenEinreichungenOverview from "./loadVerfahrenEinreichungenOverview.server";
 
 export type { Dokument, Einreichung, Verfahren };

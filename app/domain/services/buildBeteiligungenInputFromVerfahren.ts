@@ -1,8 +1,8 @@
-import type { Beteiligung } from "~/domain/entities/beteiligung/beteiligung.entity";
+import type { Beteiligung } from "~/domain/entities/beteiligung";
 import {
   BeteiligungInput,
   BeteiligungInputBase,
-} from "~/domain/infrastructure/schemas/requests/beteiligung.input.schema";
+} from "~/domain/repositories/schemas/beteiligungInput";
 
 export function buildBeteiligungInputFromBeteiligung(
   beteiligung: Beteiligung,

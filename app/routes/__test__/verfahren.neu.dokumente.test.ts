@@ -1,30 +1,30 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
-import {
-  handleDokumentDelete,
-  handleDokumentSichtbarkeit,
-  handleDokumentUpload,
-} from "~/domain/application/einreichungDokumentActions.server";
+import { ApiError } from "~/api/utils/apiError";
 import loadVerfahrenEinreichungBundle from "~/domain/application/loadVerfahrenEinreichungBundle.server";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
-import { fetchLatestBelegForEinreichung } from "~/domain/infrastructure/repositories/belegRepository.server";
+} from "~/domain/entities/codelisten/rollenbezeichnung";
+import { fetchLatestBelegForEinreichung } from "~/domain/repositories/belegRepository.server";
 import {
   fetchDokumentValidierungsstatus,
   uploadDokumentWithSignaturdatei,
-} from "~/domain/infrastructure/repositories/dokumentRepository.server";
-import { createEinreichung } from "~/domain/infrastructure/repositories/einreichungRepository.server";
+} from "~/domain/repositories/dokumentRepository.server";
+import { createEinreichung } from "~/domain/repositories/einreichungRepository.server";
 import {
   fetchGerichte,
   fetchKanzleiformen,
   fetchRollenbezeichnungen,
-} from "~/domain/infrastructure/repositories/stammdatenRepository.server";
-import { createVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+} from "~/domain/repositories/stammdatenRepository.server";
+import { createVerfahren } from "~/domain/repositories/verfahrenRepository.server";
 import resolveCodeWertId from "~/domain/services/resolveCodeWertId";
-import { ApiError } from "~/utils/apiError";
+import {
+  handleDokumentDelete,
+  handleDokumentSichtbarkeit,
+  handleDokumentUpload,
+} from "~/routes/helpers/einreichungDokumentActions.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import { makeBeleg } from "~tests/utils/factories/beleg";
 import { makeDokument } from "~tests/utils/factories/dokument";
@@ -43,25 +43,17 @@ import { makeValidierungsstatus } from "~tests/utils/factories/validierungsstatu
 import { makeVerfahren } from "~tests/utils/factories/verfahren";
 import { action, loader } from "../verfahren.neu.dokumente";
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/stammdatenRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/einreichungRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/dokumentRepository.server"),
-);
+vi.mock(import("~/domain/repositories/stammdatenRepository.server"));
+vi.mock(import("~/domain/repositories/verfahrenRepository.server"));
+vi.mock(import("~/domain/repositories/einreichungRepository.server"));
+vi.mock(import("~/domain/repositories/dokumentRepository.server"));
 vi.mock(import("~/domain/application/loadVerfahrenEinreichungBundle.server"));
-vi.mock(import("~/domain/infrastructure/repositories/belegRepository.server"));
+vi.mock(import("~/domain/repositories/belegRepository.server"));
 // The Dokumente of an existing Einreichung are handled by the shared actions
 // (tested on their own); only the delegation is tested here. The rest of the
 // module (e.g. its input schemas) is kept, as automocking would break it.
 vi.mock(
-  import("~/domain/application/einreichungDokumentActions.server"),
+  import("~/routes/helpers/einreichungDokumentActions.server"),
   async (importOriginal) => ({
     ...(await importOriginal()),
     handleDokumentUpload: vi.fn(),
@@ -69,7 +61,7 @@ vi.mock(
     handleDokumentSichtbarkeit: vi.fn(),
   }),
 );
-vi.mock(import("~/middleware/auth.server"), () => ({
+vi.mock(import("~/routes/middleware/auth.server"), () => ({
   authContext: {},
   authMiddleware: vi.fn(),
 }));

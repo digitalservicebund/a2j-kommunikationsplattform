@@ -1,16 +1,32 @@
 import { data, Link, redirect, useNavigation } from "react-router";
-import Alert from "~/components/Alert";
-import Button from "~/components/Button";
-import { useRevalidateWhilePending } from "~/components/hooks/useRevalidateWhilePending";
-import Icon from "~/components/Icon";
-import { PageMetadata } from "~/components/PageMetadata";
-import Progress from "~/components/Progress";
-import VerfahrenEinreichungDokumente from "~/components/verfahren/VerfahrenEinreichungDokumente";
-import VerfahrenLoader from "~/components/verfahren/VerfahrenLoader.static";
 import {
   buildKlageeinreichungPath,
   KLAGEEINREICHUNG_PATHS,
-} from "~/config/klageeinreichungRoutes";
+} from "~/core/config/klageeinreichungRoutes";
+import { AuthSession } from "~/core/services/auth/auth.types";
+import { logger } from "~/core/services/logger.server";
+import { useTranslations } from "~/core/translations/context";
+import de from "~/core/translations/de";
+import { dispatchFormAction } from "~/core/utils/dispatchFormAction";
+import loadDokumenteWithValidierungsstatus from "~/domain/application/loadDokumenteWithValidierungsstatus.server";
+import { KLAGEEINREICHUNG_NAME } from "~/domain/entities/einreichung";
+import { DEFAULT_VERFAHRENSGEGENSTAND } from "~/domain/entities/verfahren";
+import { uploadDokumentWithSignaturdatei } from "~/domain/repositories/dokumentRepository.server";
+import { createEinreichung } from "~/domain/repositories/einreichungRepository.server";
+import { VerfahrenAendernInputSchema } from "~/domain/repositories/schemas/verfahrenAendernInput";
+import {
+  fetchGerichte,
+  fetchKanzleiformen,
+  fetchRollenbezeichnungen,
+} from "~/domain/repositories/stammdatenRepository.server";
+import { createVerfahren } from "~/domain/repositories/verfahrenRepository.server";
+import buildPlaceholderBeteiligungInputs from "~/domain/services/buildPlaceholderBeteiligungInputs";
+import { isValidierungslaufRunning } from "~/domain/services/validierungslauf";
+import { safeParseActionFormData } from "~/routes/helpers/actionInput";
+import {
+  actionError,
+  actionResultFromApiError,
+} from "~/routes/helpers/actionResult";
 import {
   buildUploadResultData,
   DokumentUploadInputSchema,
@@ -18,32 +34,19 @@ import {
   handleDokumentDelete,
   handleDokumentSichtbarkeit,
   handleDokumentUpload,
-} from "~/domain/application/einreichungDokumentActions.server";
-import loadDokumenteWithValidierungsstatus from "~/domain/application/loadDokumenteWithValidierungsstatus.server";
-import loadKlageeinreichungDraft from "~/domain/application/loadKlageeinreichungDraft.server";
-import { requireAuthSession } from "~/domain/application/routeContext.server";
-import { readVerfahrenSearchParam } from "~/domain/application/verfahrenSearchParam.server";
-import { KLAGEEINREICHUNG_NAME } from "~/domain/entities/einreichung/einreichung.entity";
-import { DEFAULT_VERFAHRENSGEGENSTAND } from "~/domain/entities/verfahren/verfahren.entity";
-import { uploadDokumentWithSignaturdatei } from "~/domain/infrastructure/repositories/dokumentRepository.server";
-import { createEinreichung } from "~/domain/infrastructure/repositories/einreichungRepository.server";
-import {
-  fetchGerichte,
-  fetchKanzleiformen,
-  fetchRollenbezeichnungen,
-} from "~/domain/infrastructure/repositories/stammdatenRepository.server";
-import { createVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
-import { VerfahrenAendernInputSchema } from "~/domain/infrastructure/schemas/requests/verfahrenAendern.input.schema";
-import buildPlaceholderBeteiligungInputs from "~/domain/services/buildPlaceholderBeteiligungInputs";
-import { isValidierungslaufRunning } from "~/domain/services/validierungslauf";
-import { authMiddleware } from "~/middleware/auth.server";
-import { AuthSession } from "~/services/auth/auth.types";
-import { useTranslations } from "~/services/translations/context";
-import de from "~/services/translations/de";
-import { safeParseActionFormData } from "~/utils/actionInput";
-import { actionError, actionResultFromApiError } from "~/utils/actionResult";
-import { dispatchFormAction } from "~/utils/dispatchFormAction";
-import { logger } from "~/utils/logger.server";
+} from "~/routes/helpers/einreichungDokumentActions.server";
+import loadKlageeinreichungDraft from "~/routes/helpers/loadKlageeinreichungDraft.server";
+import { requireAuthSession } from "~/routes/helpers/routeContext.server";
+import { readVerfahrenSearchParam } from "~/routes/helpers/verfahrenSearchParam.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
+import Alert from "~/ui/components/Alert";
+import Button from "~/ui/components/Button";
+import Icon from "~/ui/components/Icon";
+import { PageMetadata } from "~/ui/components/PageMetadata";
+import Progress from "~/ui/components/Progress";
+import VerfahrenEinreichungDokumente from "~/ui/components/verfahren/VerfahrenEinreichungDokumente";
+import VerfahrenLoader from "~/ui/components/verfahren/VerfahrenLoader.static";
+import { useRevalidateWhilePending } from "~/ui/hooks/useRevalidateWhilePending";
 import { Route } from "./+types/verfahren.neu.dokumente";
 
 // Marks a failed first upload: the Verfahren was created regardless, so the

@@ -1,22 +1,22 @@
 import { ReactNode, useState } from "react";
 import { Link } from "react-router";
-import InputSelect from "~/components/InputSelect.tsx";
-import { PageMetadata } from "~/components/PageMetadata";
-import VerfahrenSelect from "~/components/verfahren/VerfahrenSelect";
-import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
-import { requireAuthSession } from "~/domain/application/routeContext.server";
+import { buildKlageeinreichungPath } from "~/core/config/klageeinreichungRoutes";
+import { Translations } from "~/core/translations";
+import { useTranslations } from "~/core/translations/context";
 import {
   ZOV_EINGABESYSTEM_URL,
   ZOV_GERICHTE,
-} from "~/domain/entities/gericht/zovGerichte";
-import { fetchGerichte } from "~/domain/infrastructure/repositories/stammdatenRepository.server";
+} from "~/domain/entities/zovGerichte";
+import { fetchGerichte } from "~/domain/repositories/stammdatenRepository.server";
 import buildGerichtAuswahlOptions, {
   GerichtAuswahlOption,
 } from "~/domain/services/buildGerichtAuswahlOptions";
 import preselectSafeId from "~/domain/services/preselectSafeId";
-import { authMiddleware } from "~/middleware/auth.server";
-import { Translations } from "~/services/translations";
-import { useTranslations } from "~/services/translations/context";
+import { requireAuthSession } from "~/routes/helpers/routeContext.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
+import InputSelect from "~/ui/components/InputSelect.tsx";
+import { PageMetadata } from "~/ui/components/PageMetadata";
+import VerfahrenSelect from "~/ui/components/verfahren/VerfahrenSelect";
 import { Route } from "./+types/verfahren.neu";
 
 // this route requires users to be logged in

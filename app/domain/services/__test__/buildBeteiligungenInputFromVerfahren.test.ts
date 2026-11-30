@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { VerfahrenAendernInputSchema } from "~/domain/infrastructure/schemas/requests/verfahrenAendern.input.schema";
+import { VerfahrenAendernInputSchema } from "~/domain/repositories/schemas/verfahrenAendernInput";
 import {
   makeNatuerlichePersonBeteiligung,
   makeRAKanzleiBeteiligung,

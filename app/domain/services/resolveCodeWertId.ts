@@ -1,4 +1,4 @@
-import { CodeWert } from "~/domain/entities/codelisten/codeWert.entity";
+import { CodeWert } from "~/domain/entities/codelisten/codeWert";
 
 export default function resolveCodeWertId(
   elemente: CodeWert[],

@@ -1,14 +1,14 @@
 import {
   Kanzleiform,
   KANZLEIFORM_CODE_EINZELANWALT,
-} from "../entities/codelisten/kanzleiform.entity";
+} from "../entities/codelisten/kanzleiform";
 import {
   Rollenbezeichnung,
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "../entities/codelisten/rollenbezeichnung.entity";
-import { BeteiligungInput } from "../infrastructure/schemas/requests/beteiligung.input.schema";
+} from "../entities/codelisten/rollenbezeichnung";
+import { BeteiligungInput } from "../repositories/schemas/beteiligungInput";
 import generateRollennummer from "./generateRollennummer";
 import resolveCodeWertId from "./resolveCodeWertId";
 

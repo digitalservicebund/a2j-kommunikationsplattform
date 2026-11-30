@@ -1,0 +1,32 @@
+import { dictionaries } from "~/core/translations";
+
+export interface BreadcrumbConfig {
+  [key: string]: {
+    label: string;
+    parent?: string;
+  };
+}
+
+export const breadcrumbConfig: BreadcrumbConfig = {
+  "/": { label: dictionaries.de.breadcrumb.start },
+  "/verfahren/neu": {
+    label: dictionaries.de.breadcrumb.verfahrenNeu,
+    parent: "/",
+  },
+  "/verfahren/neu/dokumente": {
+    label: dictionaries.de.breadcrumb.verfahrenNeu,
+    parent: "/",
+  },
+  "/verfahren/neu/details": {
+    label: dictionaries.de.breadcrumb.verfahrenNeu,
+    parent: "/",
+  },
+  "/verfahren/neu/beteiligte": {
+    label: dictionaries.de.breadcrumb.verfahrenNeu,
+    parent: "/",
+  },
+  "/verfahren/:id": {
+    label: dictionaries.de.breadcrumb.verfahrenId,
+    parent: "/",
+  },
+};
