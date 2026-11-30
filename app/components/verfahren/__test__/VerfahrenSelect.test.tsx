@@ -25,7 +25,9 @@ describe("VerfahrenSelect", () => {
       <VerfahrenSelect {...defaultProps} placeholder="Bitte auswahlen" />,
     );
 
-    expect(screen.getByLabelText("Empfangergericht")).toBeInTheDocument();
+    expect(
+      screen.getByLabelText("Empfangergericht - Optional"),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("option", { name: "Bitte auswahlen" }),
     ).toBeInTheDocument();

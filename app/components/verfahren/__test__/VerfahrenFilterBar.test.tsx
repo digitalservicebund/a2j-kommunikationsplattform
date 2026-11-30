@@ -26,7 +26,9 @@ describe("VerfahrenFilterBar", () => {
       <VerfahrenFilterBar {...baseProps} />,
     );
 
-    expect(getByLabelText("Zuständiges Gericht")).toBeInTheDocument();
+    expect(
+      getByLabelText("Zuständiges Gericht - Optional"),
+    ).toBeInTheDocument();
     expect(getByLabelText("Sortierung")).toBeInTheDocument();
     expect(
       getByRole("option", { name: "Landgericht Frankfurt" }),
@@ -38,7 +40,7 @@ describe("VerfahrenFilterBar", () => {
       <VerfahrenFilterBar {...baseProps} isInputDisabled />,
     );
 
-    expect(getByLabelText("Zuständiges Gericht")).toHaveAttribute(
+    expect(getByLabelText("Zuständiges Gericht - Optional")).toHaveAttribute(
       "aria-disabled",
       "true",
     );

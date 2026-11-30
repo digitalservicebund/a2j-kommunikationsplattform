@@ -26,7 +26,9 @@ describe("InputSelect", () => {
   it("renders with required props", () => {
     renderWithTestTranslations(<InputSelect {...defaultProps} />);
 
-    expect(screen.getByLabelText("Test Label")).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(`Test Label ${shared.form.optionalSuffix}`),
+    ).toBeInTheDocument();
     expect(screen.getByRole("combobox")).toHaveAttribute("name", "test-select");
   });
 
@@ -138,8 +140,12 @@ describe("InputSelect", () => {
       </>,
     );
 
-    expect(screen.getByLabelText("A")).toHaveAccessibleDescription("Fehler A");
-    expect(screen.getByLabelText("B")).toHaveAccessibleDescription("Fehler B");
+    expect(
+      screen.getByLabelText(`A ${shared.form.optionalSuffix}`),
+    ).toHaveAccessibleDescription("Fehler A");
+    expect(
+      screen.getByLabelText(`B ${shared.form.optionalSuffix}`),
+    ).toHaveAccessibleDescription("Fehler B");
   });
 
   it("marks a required select via aria-required only", () => {
@@ -148,6 +154,18 @@ describe("InputSelect", () => {
     const select = screen.getByRole("combobox");
     expect(select).toHaveAttribute("aria-required", "true");
     expect(select).not.toHaveAttribute("required");
+  });
+
+  it("marks the label as optional unless required", () => {
+    const { rerender } = renderWithTestTranslations(
+      <InputSelect {...defaultProps} />,
+    );
+    expect(screen.getByText(shared.form.optionalSuffix)).toBeInTheDocument();
+
+    rerender(<InputSelect {...defaultProps} required />);
+    expect(
+      screen.queryByText(shared.form.optionalSuffix),
+    ).not.toBeInTheDocument();
   });
 
   it.each([

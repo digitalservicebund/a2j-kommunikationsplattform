@@ -77,6 +77,7 @@ export default function VerfahrenNeu({ loaderData }: Route.ComponentProps) {
           >
             <InputSelect
               id="safeId"
+              required
               label={t.routes.safeIdAuswahl.label}
               options={safeIdOptions}
               selectedValue={selectedSafeId}
@@ -89,6 +90,7 @@ export default function VerfahrenNeu({ loaderData }: Route.ComponentProps) {
           >
             <VerfahrenSelect
               id="gericht"
+              required
               label={t.shared.form.labels.empfaengergericht}
               placeholder={t.shared.form.select.placeholder}
               options={gerichtOptions}

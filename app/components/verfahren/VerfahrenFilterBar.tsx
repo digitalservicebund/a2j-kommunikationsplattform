@@ -56,6 +56,7 @@ export default function VerfahrenFilterBar({
         <InputSelect
           label={shared.SORT_LABEL}
           id="sort"
+          required
           options={sortOptions}
           onChange={onSortChange}
           disabled={isInputDisabled}

@@ -23,6 +23,7 @@ import BeteiligungFieldset, {
 const translations = getTestTranslations();
 const t = translations.routes.verfahrenNeu.beteiligte.form;
 const labels = translations.shared.form.labels;
+const vornameLabel = `${labels.vorname} ${translations.shared.form.optionalSuffix}`;
 
 const vertretungRolle = {
   rollennummer: "002:132",
@@ -97,7 +98,7 @@ describe(BeteiligungFieldset, () => {
         name: t.beteiligtenart.options.natuerlichePerson,
       }),
     ).toBeChecked();
-    expect(screen.getByRole("textbox", { name: labels.vorname })).toHaveValue(
+    expect(screen.getByRole("textbox", { name: vornameLabel })).toHaveValue(
       "Erika",
     );
     expect(
@@ -132,7 +133,7 @@ describe(BeteiligungFieldset, () => {
       }),
     ).toBeChecked();
     expect(
-      screen.queryByRole("textbox", { name: labels.vorname }),
+      screen.queryByRole("textbox", { name: vornameLabel }),
     ).not.toBeInTheDocument();
 
     const formData = getFormData();
@@ -169,7 +170,7 @@ describe(BeteiligungFieldset, () => {
     );
 
     expect(
-      screen.getByRole("textbox", { name: labels.vorname }),
+      screen.getByRole("textbox", { name: vornameLabel }),
     ).toBeInTheDocument();
     expect(getFormData().get("beteiligungen[3][beteiligtenart]")).toBe(
       "natuerlichePerson",
@@ -373,7 +374,7 @@ describe(BeteiligungFieldset, () => {
     expect(
       screen.getByRole("textbox", { name: labels.nachname }),
     ).toBeInvalid();
-    expect(screen.getByRole("textbox", { name: labels.vorname })).toBeValid();
+    expect(screen.getByRole("textbox", { name: vornameLabel })).toBeValid();
     expect(
       screen.getByText("Bitte geben Sie einen Nachnamen an."),
     ).toBeInTheDocument();

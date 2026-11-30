@@ -138,6 +138,7 @@ export default function VerfahrenDokumentUploadForm({
         id="dokument-upload-file"
         name="file"
         label={t.shared.form.uploadDokument.label}
+        required
         hint={isSchriftstueck ? labels.hint : labels.anhangHint}
         accept={isSchriftstueck ? ACCEPTED_SCHRIFTSTUECK_TYPES : undefined}
         error={showFileError ? t.shared.form.uploadDokument.error : undefined}
@@ -150,7 +151,6 @@ export default function VerfahrenDokumentUploadForm({
         id="dokument-upload-signaturdatei"
         name="signaturdatei"
         label={labels.signaturdatei.label}
-        optional
         hint={labels.signaturdatei.hint}
         accept={ACCEPTED_SIGNATURDATEI_TYPES}
         error={showSignaturdateiError ? labels.signaturdatei.error : undefined}
