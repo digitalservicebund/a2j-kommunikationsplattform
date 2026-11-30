@@ -30,6 +30,7 @@ export default function VerfahrenDetailsFormSection({
         label={shared.form.labels.empfaengergericht}
         gerichte={selectedGericht ? [selectedGericht] : []}
         initialSelectedValue={selectedGericht?.id ?? ""}
+        required
         disabled
       />
       <InputText

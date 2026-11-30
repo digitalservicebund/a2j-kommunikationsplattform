@@ -8,14 +8,12 @@ export interface InputCheckboxProps extends Omit<
   label: string;
   id: string;
   className?: string;
-  optional?: boolean;
 }
 
 export default function InputCheckbox({
   label,
   id,
   className = "",
-  optional,
   required,
   "aria-required": ariaRequired,
   ...inputProps
@@ -30,9 +28,7 @@ export default function InputCheckbox({
         aria-required={required || ariaRequired || undefined}
         {...inputProps}
       />
-      <InputLabel htmlFor={id} optional={optional}>
-        {label}
-      </InputLabel>
+      <InputLabel htmlFor={id}>{label}</InputLabel>
     </div>
   );
 }

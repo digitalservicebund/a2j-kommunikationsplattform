@@ -41,13 +41,13 @@ describe(InputText, () => {
     expect(input).toHaveAttribute("aria-disabled", "true");
   });
 
-  it("renders an optional hint when optional prop is true", () => {
-    render(<InputText label="Middlename" id="middlename-input" optional />);
+  it("renders an optional hint by default", () => {
+    render(<InputText label="Middlename" id="middlename-input" />);
     expect(screen.getByText("- Optional")).toBeInTheDocument();
   });
 
-  it("does not render an optional hint when optional prop is omitted", () => {
-    render(<InputText label="Name" id="name-input" />);
+  it("does not render an optional hint when required", () => {
+    render(<InputText label="Name" id="name-input" required />);
     expect(screen.queryByText("- Optional")).not.toBeInTheDocument();
   });
 

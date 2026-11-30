@@ -9,7 +9,6 @@ export interface InputFileProps extends Omit<
   label: string;
   id: string;
   className?: string;
-  optional?: boolean;
   hint?: string;
   error?: string;
   ref?: Ref<HTMLInputElement>;
@@ -19,7 +18,6 @@ export default function InputFile({
   label,
   id,
   className = "",
-  optional,
   hint,
   error,
   accept,
@@ -35,7 +33,7 @@ export default function InputFile({
     <div
       className={`kern-form-input ${error ? "kern-form-input--error" : ""} ${className}`.trim()}
     >
-      <InputLabel htmlFor={id} optional={optional}>
+      <InputLabel htmlFor={id} optional={!required}>
         {label}
       </InputLabel>
       {hint && (

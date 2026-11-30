@@ -283,6 +283,7 @@ export default function BeteiligungFieldset({
               id={inputName("nachname")}
               name={inputName("nachname")}
               label={t.shared.form.labels.nachname}
+              required
               defaultValue={defaultValues.nachname ?? ""}
               errors={errors}
             />
@@ -295,6 +296,7 @@ export default function BeteiligungFieldset({
               id={inputName("bezeichnung")}
               name={inputName("bezeichnung")}
               label={t.shared.form.labels.bezeichnung}
+              required
               defaultValue={defaultValues.bezeichnung ?? ""}
               errors={errors}
             />
@@ -310,6 +312,7 @@ export default function BeteiligungFieldset({
             id={inputName("kanzleiformCode")}
             name={inputName("kanzleiformCode")}
             label={t.routes.verfahrenNeu.beteiligte.form.kanzleiform}
+            required
             options={kanzleiformOptions}
             placeholder={t.shared.form.select.placeholder}
             defaultValue={defaultValues.kanzleiformCode ?? undefined}
@@ -322,7 +325,6 @@ export default function BeteiligungFieldset({
             options={rechtsformOptions}
             placeholder={t.shared.form.select.placeholder}
             defaultValue={defaultValues.rechtsformCode ?? undefined}
-            optional={true}
           />
           <InputText
             className="flex-1"
@@ -330,7 +332,6 @@ export default function BeteiligungFieldset({
             name={rolleInputName(vertretungRolleIndex, "geschaeftszeichen")}
             label={t.routes.verfahrenNeu.beteiligte.form.geschaeftszeichen}
             defaultValue={vertretungRolle?.geschaeftszeichen ?? undefined}
-            optional={true}
           />
         </div>
       )}
@@ -379,7 +380,6 @@ export default function BeteiligungFieldset({
         <InputText
           className="flex-1"
           label={t.shared.form.labels.email}
-          optional
           id={inputName("email")}
           name={inputName("email")}
           type="email"
@@ -389,7 +389,6 @@ export default function BeteiligungFieldset({
         <InputText
           className="flex-1"
           label={t.shared.form.labels.telefon}
-          optional
           id={inputName("telefon")}
           name={inputName("telefon")}
           type="tel"

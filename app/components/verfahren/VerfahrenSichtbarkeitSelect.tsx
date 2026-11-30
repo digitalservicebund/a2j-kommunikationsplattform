@@ -27,6 +27,7 @@ export default function VerfahrenSichtbarkeitSelect({
     <InputSelect
       id={id}
       hideLabel
+      required
       label={
         <>
           {labels.label}

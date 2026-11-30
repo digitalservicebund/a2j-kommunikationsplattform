@@ -18,9 +18,9 @@ describe("VerfahrenDetailsFormSection", () => {
     );
 
     expect(getByText("Verfahrensdetails")).toBeInTheDocument();
-    expect((getByLabelText("Rubrum") as HTMLInputElement).value).toBe(
-      "Müller ./. Weber",
-    );
+    expect(
+      (getByLabelText("Rubrum - Optional") as HTMLInputElement).value,
+    ).toBe("Müller ./. Weber");
     expect(
       (getByLabelText("Verfahrensgegenstand") as HTMLInputElement).value,
     ).toBe("Zahlungsklage");

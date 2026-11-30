@@ -188,6 +188,7 @@ function LiftCodeValidationForm({
     >
       <InputText
         id="code"
+        required
         inputClassName="uppercase placeholder:normal-case"
         label={t.routes.beitreten.code.label}
         hint={t.routes.beitreten.code.hint}
@@ -305,6 +306,7 @@ function LiftConfirmationForm({
 
         <InputSelect
           id="safeId"
+          required
           label={t.routes.safeIdAuswahl.label}
           hint={t.routes.safeIdAuswahl.intro}
           options={authorizedForSafeIds.map((id) => ({ value: id, label: id }))}

@@ -65,6 +65,7 @@ export default function VerfahrenWeitereEinreichungArtStep({
         />
         <InputSelect
           id="art"
+          required
           label={labels.artLabel}
           placeholder={shared.form.select.placeholder}
           options={EinreichungArtSchema.options.map((value) => ({

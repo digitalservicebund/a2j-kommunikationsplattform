@@ -17,7 +17,6 @@ export interface InputSelectProps extends Omit<
   label: ReactNode;
   // Keeps the label for screen readers only, e.g. in a compact row
   hideLabel?: boolean;
-  optional?: boolean;
   hint?: string;
   error?: string;
   options: InputSelectOption[];
@@ -31,7 +30,6 @@ export default function InputSelect({
   name,
   label,
   hideLabel = false,
-  optional,
   hint,
   error,
   options,
@@ -53,7 +51,7 @@ export default function InputSelect({
     >
       <InputLabel
         htmlFor={id}
-        optional={optional}
+        optional={!required}
         className={clsx({ "kern-sr-only": hideLabel })}
       >
         {label}

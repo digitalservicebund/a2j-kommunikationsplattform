@@ -7,7 +7,6 @@ export interface InputTextProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   id: string;
   inputClassName?: string;
-  optional?: boolean;
   hint?: string;
 
   /**
@@ -23,7 +22,6 @@ export default function InputText({
   id,
   className,
   inputClassName,
-  optional,
   disabled,
   hint,
   errors,
@@ -46,7 +44,7 @@ export default function InputText({
         className,
       )}
     >
-      <InputLabel htmlFor={id} optional={optional}>
+      <InputLabel htmlFor={id} optional={!required}>
         {label}
       </InputLabel>
 
