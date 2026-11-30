@@ -9,3 +9,5 @@
 - [7. Remove Talisman](0007-remove-talisman.md)
 - [8. Switch to Better Auth (after all)](0008-switch-to-better-auth-after-all.md)
 - [9. Common log format](0009-common-log-format.md)
+- [10. Mise for developer tool management](0011-revised-codebase-structure.md)
+- [11. Revised codebase structure](0011-revised-codebase-structure.md)
