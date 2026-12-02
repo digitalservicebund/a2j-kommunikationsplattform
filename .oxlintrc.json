@@ -143,9 +143,6 @@
   ],
 
   "rules": {
-    // TODO: Fix typescript/no-unsafe-type-assertion issues
-    "typescript/no-unsafe-type-assertion": "warn",
-
     "typescript/no-floating-promises": [
       "warn",
       {
@@ -158,9 +155,6 @@
 
     // React 17+ does not require importing `React` for JSX
     "react/react-in-jsx-scope": "off",
-
-    // TODO: Fix errors reported by this rule
-    "react/set-state-in-effect": "off",
 
     "no-underscore-dangle": [
       "warn",

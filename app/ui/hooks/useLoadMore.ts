@@ -28,11 +28,17 @@ export const useLoadMore = (initialData: VerfahrenLoaderData) => {
     initialData.hasMoreItems,
   );
 
-  // Reset when initialData changes (e.g. filter change)
-  useEffect(() => {
+  // Reset when initialData changes (e.g., on a filter change).
+  // See: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
+  const [prevInitialData, setPrevInitialData] = useState(initialData);
+  if (
+    initialData.items !== prevInitialData.items ||
+    initialData.hasMoreItems !== prevInitialData.hasMoreItems
+  ) {
+    setPrevInitialData(initialData);
     setAllItems(initialData.items);
     setHasMoreItems(initialData.hasMoreItems);
-  }, [initialData.items, initialData.hasMoreItems]);
+  }
 
   // Append fetched items
   useEffect(() => {
