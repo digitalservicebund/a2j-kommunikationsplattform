@@ -8,9 +8,9 @@ describe("InputFile", () => {
   it("renders a file input labeled via id/for", () => {
     render(<InputFile label="Datei hochladen" id="file" />);
     const label = screen.getByText("Datei hochladen");
-    const input = screen.getByLabelText(
+    const input: HTMLInputElement = screen.getByLabelText(
       "Datei hochladen - Optional",
-    ) as HTMLInputElement;
+    );
     expect(label).toHaveAttribute("for", "file");
     expect(input).toHaveAttribute("id", "file");
     expect(input).toHaveAttribute("name", "file");
@@ -59,9 +59,9 @@ describe("InputFile", () => {
     render(
       <InputFile label="Datei hochladen" id="file" onChange={handleChange} />,
     );
-    const input = screen.getByLabelText(
+    const input: HTMLInputElement = screen.getByLabelText(
       "Datei hochladen - Optional",
-    ) as HTMLInputElement;
+    );
     const file = new File(["content"], "klage.pdf", {
       type: "application/pdf",
     });

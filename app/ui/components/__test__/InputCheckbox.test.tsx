@@ -9,9 +9,9 @@ describe("InputCheckbox", () => {
       <InputCheckbox label="Vorabanalyse aktivieren" id="enable-analysis" />,
     );
 
-    const checkbox = screen.getByLabelText(
+    const checkbox: HTMLInputElement = screen.getByLabelText(
       "Vorabanalyse aktivieren",
-    ) as HTMLInputElement;
+    );
     expect(checkbox.type).toBe("checkbox");
     expect(checkbox).toHaveAttribute("name", "enable-analysis");
   });

@@ -26,9 +26,9 @@ describe("ErrorBox", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(props.body)).toBeInTheDocument();
 
-    const link = screen.getByRole("link", {
+    const link: HTMLAnchorElement = screen.getByRole("link", {
       name: props.redirectText,
-    }) as HTMLAnchorElement;
+    });
     expect(link).toBeInTheDocument();
     expect(link.getAttribute("href")).toBe(props.redirectUrl);
   });

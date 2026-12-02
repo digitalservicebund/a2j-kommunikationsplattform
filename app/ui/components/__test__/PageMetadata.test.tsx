@@ -19,9 +19,9 @@ describe("PageMetadata", () => {
     );
 
     // check if description is present
-    const meta = document.querySelector(
+    const meta: HTMLMetaElement | null = document.querySelector(
       'meta[name="description"]',
-    ) as HTMLMetaElement | null;
+    );
     expect(meta).not.toBeNull();
     expect(meta?.content).toBe("This is a description to be tested");
   });

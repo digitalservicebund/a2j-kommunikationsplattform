@@ -15,7 +15,7 @@ describe(InputText, () => {
 
   it("renders placeholder when provided", () => {
     render(<InputText label="Email" id="email-input" placeholder="Search" />);
-    const input = screen.getByRole("textbox") as HTMLInputElement;
+    const input: HTMLInputElement = screen.getByRole("textbox");
     expect(input.placeholder).toBe("Search");
   });
 
@@ -23,7 +23,7 @@ describe(InputText, () => {
     render(
       <InputText label="Username" id="username-input" defaultValue="initial" />,
     );
-    const input = screen.getByRole("textbox") as HTMLInputElement;
+    const input: HTMLInputElement = screen.getByRole("textbox");
     expect(input.value).toBe("initial");
   });
 
@@ -53,13 +53,13 @@ describe(InputText, () => {
 
   it("defaults to type text", () => {
     render(<InputText label="Name" id="name-input" />);
-    const input = screen.getByRole("textbox") as HTMLInputElement;
+    const input: HTMLInputElement = screen.getByRole("textbox");
     expect(input.type).toBe("text");
   });
 
   it("overrides the type when passed, e.g. email", () => {
     render(<InputText label="Email" id="email-input" type="email" />);
-    const input = screen.getByRole("textbox") as HTMLInputElement;
+    const input: HTMLInputElement = screen.getByRole("textbox");
     expect(input.type).toBe("email");
   });
 

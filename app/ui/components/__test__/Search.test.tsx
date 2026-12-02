@@ -23,7 +23,7 @@ describe("Search", () => {
       />,
     );
 
-    const input = screen.getByRole("textbox") as HTMLInputElement;
+    const input: HTMLInputElement = screen.getByRole("textbox");
     const button = screen.getByRole("button", { name: buttons.SEARCH_BUTTON });
 
     expect(screen.getByText(shared.SEARCH_LABEL)).toBeInTheDocument();
@@ -78,7 +78,7 @@ describe("Search", () => {
       />,
     );
 
-    const input = screen.getByRole("textbox") as HTMLInputElement;
+    const input: HTMLInputElement = screen.getByRole("textbox");
     // focus should trigger the inline onFocus which calls select()
     fireEvent.focus(input);
 

@@ -44,7 +44,7 @@ describe("VerfahrenSelect", () => {
       <VerfahrenSelect {...defaultProps} selectedValue="lg-hamburg" />,
     );
 
-    const select = screen.getByRole("combobox") as HTMLSelectElement;
+    const select: HTMLSelectElement = screen.getByRole("combobox");
     expect(select.value).toBe("lg-hamburg");
   });
 

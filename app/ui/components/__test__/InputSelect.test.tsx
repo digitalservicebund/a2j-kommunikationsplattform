@@ -68,7 +68,7 @@ describe("InputSelect", () => {
       <InputSelect {...defaultProps} options={mockOptions} selectedValue="2" />,
     );
 
-    const select = screen.getByRole("combobox") as HTMLSelectElement;
+    const select: HTMLSelectElement = screen.getByRole("combobox");
     expect(select.value).toBe("2");
   });
 
