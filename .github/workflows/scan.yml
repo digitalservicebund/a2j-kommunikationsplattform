@@ -36,7 +36,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Run Trivy vulnerability scanner
+      - name: Use Trivy to scan the container image for vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         env:
           TRIVY_USERNAME: ${{ github.actor }}
@@ -52,25 +52,45 @@ jobs:
           output: "trivy-results.sarif"
           severity: "CRITICAL,HIGH"
 
-      - name: Check Trivy results
-        run: |
-          high_or_critical_results=$(jq '[.runs[].results[] | select(.message.text | test("Severity: (HIGH|CRITICAL)"))]' trivy-results.sarif)
-          high_or_critical_count=$(jq 'length' <<< "$high_or_critical_results")
-          if [ "$high_or_critical_count" -gt 0 ]; then
-            echo "Vulnerabilities with severity HIGH or CRITICAL found:"
-            echo ""
-            jq -r '.[] | "\(.message.text)\nLocation: \(.locations[0].message.text)\n"' <<< "$high_or_critical_results"
-            exit 1
-          else
-            echo "No significant vulnerabilities found"
-            exit 0
-          fi
-
-      - name: Upload Trivy scan results to GitHub Security tab
+      - name: Upload Trivy scan results to GitHub as code scanning alerts
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 #v4.39.5
-        if: always() # Bypass non-zero exit code..
         with:
           sarif_file: "trivy-results.sarif"
+          # Use the same category for scheduled runs and pipeline runs, so that
+          # each upload replaces the previous results and alerts fixed in a
+          # newer image get closed right away.
+          category: trivy-container-image
+
+      # Check the uploaded code scanning alerts rather than the raw Trivy
+      # output, so that alerts dismissed in the GitHub UI (which the upload
+      # does not reopen) don't fail the scan.
+      - name: Check for significant code scanning alerts from Trivy
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const openAlerts = await github.paginate(github.rest.codeScanning.listAlertsForRepo, {
+              ...context.repo,
+              tool_name: "Trivy",
+              state: "open",
+              ref: context.ref,
+              per_page: 100,
+            });
+
+            const highOrCriticalAlerts = openAlerts.filter((alert) =>
+              ["high", "critical"].includes(alert.rule.security_severity_level),
+            );
+
+            if (highOrCriticalAlerts.length === 0) {
+              core.info("No significant Trivy code scanning alerts found");
+              return;
+            }
+
+            core.info("Trivy produced code scanning alerts with severity HIGH or CRITICAL:\n", );
+            for (const alert of highOrCriticalAlerts) {
+              core.info(`${alert.most_recent_instance.message.text}\nAlert: ${alert.html_url}\n`);
+            }
+
+            core.setFailed(`Trivy produced ${highOrCriticalAlerts.length} open HIGH or CRITICAL code scanning alerts`);
 
       - name: Send status to Slack
         uses: digitalservicebund/notify-on-failure-gha@b8fdda76a38fa8e94cf623ebdd03e4570bc4ceb0 # v1.9.0
