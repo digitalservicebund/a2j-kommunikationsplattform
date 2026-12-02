@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   performLift,
   validateLiftCode,
-} from "~/domain/infrastructure/repositories/liftRepository.server";
+} from "~/domain/repositories/liftRepository.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import { makeVerfahren } from "~tests/utils/factories/verfahren";
 
-vi.mock(import("~/domain/infrastructure/repositories/liftRepository.server"));
-vi.mock(import("~/middleware/auth.server"), () => ({
+vi.mock(import("~/domain/repositories/liftRepository.server"));
+vi.mock(import("~/routes/middleware/auth.server"), () => ({
   authContext: {},
   authMiddleware: vi.fn(),
 }));

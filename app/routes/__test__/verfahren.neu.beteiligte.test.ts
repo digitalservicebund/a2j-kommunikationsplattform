@@ -1,13 +1,13 @@
 import { redirect, type ActionFunctionArgs } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import loadKlageeinreichungDraft from "~/domain/application/loadKlageeinreichungDraft.server";
-import { KANZLEIFORM_CODE_EINZELANWALT } from "~/domain/entities/codelisten/kanzleiform.entity";
+import { KANZLEIFORM_CODE_EINZELANWALT } from "~/domain/entities/codelisten/kanzleiform";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
-import { updateVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+} from "~/domain/entities/codelisten/rollenbezeichnung";
+import { updateVerfahren } from "~/domain/repositories/verfahrenRepository.server";
+import loadKlageeinreichungDraft from "~/routes/helpers/loadKlageeinreichungDraft.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import {
   makeNatuerlichePersonBeteiligung,
@@ -24,14 +24,10 @@ import {
 import { makeVerfahren } from "~tests/utils/factories/verfahren";
 import { action } from "../verfahren.neu.beteiligte";
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/stammdatenRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
-);
-vi.mock(import("~/domain/application/loadKlageeinreichungDraft.server"));
-vi.mock(import("~/middleware/auth.server"), () => ({
+vi.mock(import("~/domain/repositories/stammdatenRepository.server"));
+vi.mock(import("~/domain/repositories/verfahrenRepository.server"));
+vi.mock(import("~/routes/helpers/loadKlageeinreichungDraft.server"));
+vi.mock(import("~/routes/middleware/auth.server"), () => ({
   authContext: {},
   authMiddleware: vi.fn(),
 }));

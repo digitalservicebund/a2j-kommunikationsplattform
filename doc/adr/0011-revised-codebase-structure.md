@@ -58,11 +58,12 @@ flowchart TD
 Within the `app/` directory, we will:
 
 - Create `core/`, `api/` and `ui/` directories
-- Move `config/`, `services/`, `utils/` and `sentry.ts` into `core/`
+- Move `config/`, `services/` and `utils/` into `core/`, and `sentry.ts` into `core/services/`
 - Move `domain/infrastructure/api/apiClient.ts` and `domain/infrastructure/schemas/` into `api/`
-- Flatten `domain/entities` and remove `.entity` from the entity filenames, e.g. `domain/entities/verfahren/verfahren.entity.ts` becomes just `domain/entities/verfahren.ts`
+- Flatten `domain/entities` and remove `.entity` from the entity filenames, e.g. `domain/entities/verfahren/verfahren.entity.ts` becomes just `domain/entities/verfahren.ts`.
+  - Only the `codelisten/` sub-folder is kept, as it groups the many closely related _Codelisten_ (code lists) entities.
 - Move `domain/infrastructure/repositories/` to `domain/repositories/` (repositories are a proper part of the domain layer)
-- Move `components/` into `ui/`
+- Move `components/` into `ui/`, and `components/hooks/` into `ui/hooks/`
 - Move CSS files into `ui/stylesheets/`
 - Move presentation-only code from `domain/**` into `ui/helpers/`
 - Move route-specific code (e.g., `requireAuthSession`) from `domain/**` into `routes/helpers/`
@@ -79,11 +80,11 @@ app/
 ├── core/
 │   ├── config/
 │   ├── services/
-│   ├── utils/
-│   └── sentry.ts
+│   └── utils/
 ├── domain/
 │   ├── application/
 │   ├── entities/
+│   │   ├── codelisten/
 │   │   ├── verfahren.ts
 │   │   └── …
 │   ├── repositories/
@@ -96,8 +97,8 @@ app/
 ├── ui/
 │   ├── components/
 │   ├── helpers/
-│   ├── styles.css
-│   └── theme.css
+│   ├── hooks/
+│   └── stylesheets/
 ├── entry.client.tsx
 ├── entry.server.tsx
 ├── root.tsx

@@ -55,9 +55,9 @@ COPY --link --from=app-dependencies /app-deps/node_modules ./node_modules/
 COPY server.js package.json ./
 
 # Copy over source files directly or transitively imported by `server.js`
-COPY app/sentry.ts ./app/
-COPY app/config/config.ts ./app/config/
-COPY app/utils/logger.server.ts ./app/utils/
+COPY app/core/services/sentry.ts ./app/core/services/
+COPY app/core/config/config.ts ./app/core/config/
+COPY app/core/services/logger.server.ts ./app/core/services/
 
 # ==============================================================================
 # STAGE: Build the production image

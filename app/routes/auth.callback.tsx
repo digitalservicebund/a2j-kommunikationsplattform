@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { AuthProvider } from "~/services/auth/auth.types";
-import { auth } from "~/services/auth/betterAuth.server";
+import { AuthProvider } from "~/core/services/auth/auth.types";
+import { auth } from "~/core/services/auth/betterAuth.server";
 
 /**
  * Keeps the redirect_uri registered with BRAK's IdP client stable by

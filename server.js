@@ -3,9 +3,9 @@ import compression from "compression";
 import express from "express";
 import pinoHttp from "pino-http";
 import { RouterContextProvider } from "react-router";
-import { config } from "./app/config/config.ts";
-import { initializeSentryOnServer } from "./app/sentry.ts";
-import { logger } from "./app/utils/logger.server.ts";
+import { config } from "./app/core/config/config.ts";
+import { logger } from "./app/core/services/logger.server.ts";
+import { initializeSentryOnServer } from "./app/core/services/sentry.ts";
 
 initializeSentryOnServer();
 

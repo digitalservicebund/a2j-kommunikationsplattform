@@ -1,5 +1,5 @@
 import { orderBy } from "es-toolkit";
-import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import type { Einreichung } from "~/domain/entities/einreichung";
 
 // The statuses the API still accepts `einreichen` for (see
 // submitEinreichungIfNeeded) — i.e. an Einreichung that hasn't been submitted

@@ -10,36 +10,36 @@ import {
   useSearchParams,
 } from "react-router";
 import z from "zod";
-import Alert from "~/components/Alert";
-import Button from "~/components/Button";
-import Callout from "~/components/Callout";
-import Icon from "~/components/Icon";
-import InputSelect from "~/components/InputSelect";
-import InputText from "~/components/InputText";
-import { PageMetadata } from "~/components/PageMetadata";
-import { requireAuthSession } from "~/domain/application/routeContext.server";
+import { isClientSideApiError as is4xxApiError } from "~/api/utils/apiError";
+import { logger } from "~/core/services/logger.server";
+import { useTranslations } from "~/core/translations/context";
+import { de } from "~/core/translations/de";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
-} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
-import { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung";
+import { Verfahren } from "~/domain/entities/verfahren";
 import {
   LiftResponse,
   performLift,
   validateLiftCode,
-} from "~/domain/infrastructure/repositories/liftRepository.server";
+} from "~/domain/repositories/liftRepository.server";
 import {
   getBeteiligteByRoleCode,
   getBeteiligteDisplayName,
 } from "~/domain/services/beteiligteByRole";
 import preselectSafeId from "~/domain/services/preselectSafeId";
-import { authMiddleware } from "~/middleware/auth.server";
-import { useTranslations } from "~/services/translations/context";
-import { de } from "~/services/translations/de";
-import { parseActionFormData } from "~/utils/actionInput";
-import { actionError, actionSuccess } from "~/utils/actionResult";
-import { isClientSideApiError as is4xxApiError } from "~/utils/apiError";
-import { logger } from "~/utils/logger.server";
+import { parseActionFormData } from "~/routes/helpers/actionInput";
+import { actionError, actionSuccess } from "~/routes/helpers/actionResult";
+import { requireAuthSession } from "~/routes/helpers/routeContext.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
+import Alert from "~/ui/components/Alert";
+import Button from "~/ui/components/Button";
+import Callout from "~/ui/components/Callout";
+import Icon from "~/ui/components/Icon";
+import InputSelect from "~/ui/components/InputSelect";
+import InputText from "~/ui/components/InputText";
+import { PageMetadata } from "~/ui/components/PageMetadata";
 import { Route } from "./+types/beitreten";
 
 // This route requires users to be logged in

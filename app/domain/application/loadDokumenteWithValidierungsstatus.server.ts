@@ -1,7 +1,7 @@
-import type { Dokument } from "~/domain/entities/dokument/dokument.entity";
-import type { Validierungsstatus } from "~/domain/entities/validierungsstatus/validierungsstatus.entity";
-import { fetchDokumentValidierungsstatus } from "~/domain/infrastructure/repositories/dokumentRepository.server";
-import { AuthSession } from "~/services/auth/auth.types";
+import { AuthSession } from "~/core/services/auth/auth.types";
+import type { Dokument } from "~/domain/entities/dokument";
+import type { Validierungsstatus } from "~/domain/entities/validierungsstatus";
+import { fetchDokumentValidierungsstatus } from "~/domain/repositories/dokumentRepository.server";
 
 export type DokumentWithValidierungsstatus = Dokument & {
   validierungsstatus: Validierungsstatus;

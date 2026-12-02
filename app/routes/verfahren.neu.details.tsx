@@ -1,29 +1,29 @@
 import { Form, Link, redirect, useNavigation } from "react-router";
 import z from "zod";
-import Alert from "~/components/Alert";
-import Button from "~/components/Button";
-import { PageMetadata } from "~/components/PageMetadata";
-import Progress from "~/components/Progress";
-import VerfahrenDetailsFormSection from "~/components/verfahren/VerfahrenDetailsFormSection";
-import VerfahrenLoader from "~/components/verfahren/VerfahrenLoader.static";
-import { buildKlageeinreichungPath } from "~/config/klageeinreichungRoutes";
-import loadKlageeinreichungDraft from "~/domain/application/loadKlageeinreichungDraft.server";
-import { requireAuthSession } from "~/domain/application/routeContext.server";
-import { requireVerfahrenSearchParam } from "~/domain/application/verfahrenSearchParam.server";
+import { buildKlageeinreichungPath } from "~/core/config/klageeinreichungRoutes";
+import { useTranslations } from "~/core/translations/context";
+import de from "~/core/translations/de";
+import { VerfahrenAendernInputSchema } from "~/domain/repositories/schemas/verfahrenAendernInput";
 import {
   fetchVerfahrenById,
   updateVerfahren,
-} from "~/domain/infrastructure/repositories/verfahrenRepository.server";
-import { VerfahrenAendernInputSchema } from "~/domain/infrastructure/schemas/requests/verfahrenAendern.input.schema";
+} from "~/domain/repositories/verfahrenRepository.server";
 import buildBeteiligungenInputFromVerfahren from "~/domain/services/buildBeteiligungenInputFromVerfahren";
-import { authMiddleware } from "~/middleware/auth.server";
-import { useTranslations } from "~/services/translations/context";
-import de from "~/services/translations/de";
-import { safeParseActionFormData } from "~/utils/actionInput";
+import { safeParseActionFormData } from "~/routes/helpers/actionInput";
 import {
   actionResultFromApiError,
   actionResultFromSchemaParsingError,
-} from "~/utils/actionResult";
+} from "~/routes/helpers/actionResult";
+import loadKlageeinreichungDraft from "~/routes/helpers/loadKlageeinreichungDraft.server";
+import { requireAuthSession } from "~/routes/helpers/routeContext.server";
+import { requireVerfahrenSearchParam } from "~/routes/helpers/verfahrenSearchParam.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
+import Alert from "~/ui/components/Alert";
+import Button from "~/ui/components/Button";
+import { PageMetadata } from "~/ui/components/PageMetadata";
+import Progress from "~/ui/components/Progress";
+import VerfahrenDetailsFormSection from "~/ui/components/verfahren/VerfahrenDetailsFormSection";
+import VerfahrenLoader from "~/ui/components/verfahren/VerfahrenLoader.static";
 import { Route } from "./+types/verfahren.neu.details";
 
 // this route requires users to be logged in

@@ -1,10 +1,10 @@
 import { data, LoaderFunctionArgs } from "react-router";
 import z from "zod";
-import { requireAuthSession } from "~/domain/application/routeContext.server";
-import { fetchDokumentDatei } from "~/domain/infrastructure/repositories/dokumentRepository.server";
-import buildDokumentDateiHeaders from "~/domain/services/buildDokumentDateiHeaders";
-import { authMiddleware } from "~/middleware/auth.server";
-import { rethrowApiNotFoundAsRouteError } from "~/utils/apiError";
+import { rethrowApiNotFoundAsRouteError } from "~/api/utils/apiError";
+import { fetchDokumentDatei } from "~/domain/repositories/dokumentRepository.server";
+import buildDokumentDateiHeaders from "~/routes/helpers/buildDokumentDateiHeaders";
+import { requireAuthSession } from "~/routes/helpers/routeContext.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
 
 // this route requires users to be logged in
 export const middleware = [authMiddleware];

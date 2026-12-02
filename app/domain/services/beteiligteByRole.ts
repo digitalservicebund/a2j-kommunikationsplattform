@@ -1,4 +1,4 @@
-import { ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE } from "../entities/codelisten/rollenbezeichnung.entity";
+import { ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE } from "../entities/codelisten/rollenbezeichnung";
 
 type Rolle = {
   rollenbezeichnung?: { code?: string | null } | null;

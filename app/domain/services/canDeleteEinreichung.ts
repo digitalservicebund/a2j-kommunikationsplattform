@@ -1,4 +1,4 @@
-import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import type { Einreichung } from "~/domain/entities/einreichung";
 import { isEinreichungDraft } from "~/domain/services/findEinreichungDraft";
 import isKlageeinreichung from "~/domain/services/isKlageeinreichung";
 

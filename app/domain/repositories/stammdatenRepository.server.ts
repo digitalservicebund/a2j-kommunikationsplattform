@@ -1,0 +1,107 @@
+import { apiRequest } from "~/api/apiClient";
+import { AuthSession } from "~/core/services/auth/auth.types";
+import {
+  AnschriftstypListe,
+  AnschriftstypListeSchema,
+} from "~/domain/entities/codelisten/anschriftstyp";
+import {
+  GerichtListe,
+  GerichtListeSchema,
+} from "~/domain/entities/codelisten/gericht";
+import {
+  KanzleiformListe,
+  KanzleiformListeSchema,
+} from "~/domain/entities/codelisten/kanzleiform";
+import {
+  RechtsformListe,
+  RechtsformListeSchema,
+} from "~/domain/entities/codelisten/rechtsform";
+import {
+  RollenbezeichnungListe,
+  RollenbezeichnungListeSchema,
+} from "~/domain/entities/codelisten/rollenbezeichnung";
+import {
+  StaatListe,
+  StaatListeSchema,
+} from "~/domain/entities/codelisten/staat";
+import {
+  TelekommunikationsartListe,
+  TelekommunikationsartListeSchema,
+} from "~/domain/entities/codelisten/telekommunikationsart";
+
+export async function fetchAnschriftstypen(
+  authSession: AuthSession,
+): Promise<AnschriftstypListe> {
+  return apiRequest({
+    authSession,
+    path: "/api/v1/codelisten/anschriftstypen",
+    schema: AnschriftstypListeSchema,
+    errorMessage: "Anschriftstyp data could not be fetched.",
+  });
+}
+
+export async function fetchGerichte(
+  authSession: AuthSession,
+): Promise<GerichtListe> {
+  return apiRequest({
+    authSession,
+    path: "/api/v1/codelisten/gerichte",
+    schema: GerichtListeSchema,
+    errorMessage: "Gericht data could not be fetched.",
+  });
+}
+
+export async function fetchKanzleiformen(
+  authSession: AuthSession,
+): Promise<KanzleiformListe> {
+  return apiRequest({
+    authSession,
+    path: "/api/v1/codelisten/kanzleiformen",
+    schema: KanzleiformListeSchema,
+    errorMessage: "Kanzleiform data could not be fetched.",
+  });
+}
+
+export async function fetchRechtsformen(
+  authSession: AuthSession,
+): Promise<RechtsformListe> {
+  return apiRequest({
+    authSession,
+    path: "/api/v1/codelisten/rechtsformen",
+    schema: RechtsformListeSchema,
+    errorMessage: "Rechtsform data could not be fetched.",
+  });
+}
+
+export async function fetchRollenbezeichnungen(
+  authSession: AuthSession,
+): Promise<RollenbezeichnungListe> {
+  return apiRequest({
+    authSession,
+    path: "/api/v1/codelisten/rollenbezeichnungen",
+    schema: RollenbezeichnungListeSchema,
+    errorMessage: "Rollenbezeichnung data could not be fetched.",
+  });
+}
+
+export async function fetchStaaten(
+  authSession: AuthSession,
+): Promise<StaatListe> {
+  return apiRequest({
+    authSession,
+    path: "/api/v1/codelisten/staaten",
+    schema: StaatListeSchema,
+    errorMessage: "Staat data could not be fetched.",
+  });
+}
+
+export async function fetchTelekommunikationsarten(
+  authSession: AuthSession,
+): Promise<TelekommunikationsartListe> {
+  return apiRequest({
+    authSession,
+    path: "/api/v1/codelisten/telekommunikationsarten",
+    schema: TelekommunikationsartListeSchema,
+    errorMessage: "Telekommunikationsart data could not be fetched.",
+  });
+}

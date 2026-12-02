@@ -5,68 +5,68 @@ import {
   useLoaderData,
 } from "react-router";
 import z from "zod";
-import { useEinreichungSubmission } from "~/components/hooks/useEinreichungSubmission";
-import { PageMetadata } from "~/components/PageMetadata";
-import { resolveEinreichungPresentation } from "~/components/verfahren/presentation/validierungPresentation";
-import VerfahrenDraftKlageeinreichungSection, {
-  type EinreichungDetails,
-} from "~/components/verfahren/VerfahrenDraftKlageeinreichungSection";
-import VerfahrenEinreichungOutcomeBanner from "~/components/verfahren/VerfahrenEinreichungOutcomeBanner";
-import VerfahrenEinreichungTimeline from "~/components/verfahren/VerfahrenEinreichungTimeline";
-import VerfahrenLoader from "~/components/verfahren/VerfahrenLoader.static";
-import VerfahrenOverviewCard, {
-  DELETE_VERFAHREN_FORM_TYPE,
-} from "~/components/verfahren/VerfahrenOverviewCard";
-import VerfahrenTimelineStep from "~/components/verfahren/VerfahrenTimelineStep";
-import { CREATE_EINREICHUNG_FORM_TYPE } from "~/components/verfahren/VerfahrenWeitereEinreichungArtStep";
-import VerfahrenWeitereEinreichungSection, {
-  DELETE_EINREICHUNG_FORM_TYPE,
-} from "~/components/verfahren/VerfahrenWeitereEinreichungSection";
-import {
-  type EinreichungDokumentActionContext,
-  handleDokumentDelete,
-  handleDokumentSichtbarkeit,
-  handleDokumentUpload,
-} from "~/domain/application/einreichungDokumentActions.server";
+import { GerichtInformation } from "~/api/schemas/gerichtInformation";
+import { rethrowApiNotFoundAsRouteError } from "~/api/utils/apiError";
+import { AuthSession } from "~/core/services/auth/auth.types";
+import { useTranslations } from "~/core/translations/context";
+import de from "~/core/translations/de";
+import { dispatchFormAction } from "~/core/utils/dispatchFormAction";
 import loadDokumenteWithValidierungsstatus from "~/domain/application/loadDokumenteWithValidierungsstatus.server";
 import type { Verfahren } from "~/domain/application/loadVerfahrenEinreichungBundle.server";
 import loadVerfahrenEinreichungenOverview, {
   EinreichungSummary,
 } from "~/domain/application/loadVerfahrenEinreichungenOverview.server";
-import { requireAuthAndVerfahrenId } from "~/domain/application/routeContext.server";
 import submitEinreichungIfNeeded from "~/domain/application/submitEinreichungIfNeeded.server";
-import type { Beleg } from "~/domain/entities/beleg/beleg.entity";
-import { EinreichungArtSchema } from "~/domain/entities/einreichung/einreichung.entity";
+import type { Beleg } from "~/domain/entities/beleg";
+import { EinreichungArtSchema } from "~/domain/entities/einreichung";
 import {
   fetchBelegDownloadLink,
   fetchLatestBelegForEinreichung,
-} from "~/domain/infrastructure/repositories/belegRepository.server";
+} from "~/domain/repositories/belegRepository.server";
 import {
   createEinreichung,
   deleteEinreichung,
   fetchEinreichungById,
-} from "~/domain/infrastructure/repositories/einreichungRepository.server";
-import { fetchGerichtInformation } from "~/domain/infrastructure/repositories/gerichtInformationRepository.server";
-import { deleteVerfahren } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
-import { GerichtInformation } from "~/domain/infrastructure/schemas/gerichtInformation.schema";
+} from "~/domain/repositories/einreichungRepository.server";
+import { fetchGerichtInformation } from "~/domain/repositories/gerichtInformationRepository.server";
+import { deleteVerfahren } from "~/domain/repositories/verfahrenRepository.server";
 import canDeleteEinreichung from "~/domain/services/canDeleteEinreichung";
 import findEinreichungDraft, {
   sortEinreichungenNewestFirst,
 } from "~/domain/services/findEinreichungDraft.ts";
 import isKlageeinreichung from "~/domain/services/isKlageeinreichung";
 import isVerfahrenDraft from "~/domain/services/isVerfahrenDraft";
-import { authMiddleware } from "~/middleware/auth.server";
-import { AuthSession } from "~/services/auth/auth.types";
-import { useTranslations } from "~/services/translations/context";
-import de from "~/services/translations/de";
-import { parseActionFormData } from "~/utils/actionInput";
+import { parseActionFormData } from "~/routes/helpers/actionInput";
 import {
   actionErrorResponse,
   actionResultFromApiError,
   actionSuccess,
-} from "~/utils/actionResult";
-import { rethrowApiNotFoundAsRouteError } from "~/utils/apiError";
-import { dispatchFormAction } from "~/utils/dispatchFormAction";
+} from "~/routes/helpers/actionResult";
+import {
+  type EinreichungDokumentActionContext,
+  handleDokumentDelete,
+  handleDokumentSichtbarkeit,
+  handleDokumentUpload,
+} from "~/routes/helpers/einreichungDokumentActions.server";
+import { requireAuthAndVerfahrenId } from "~/routes/helpers/routeContext.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
+import { PageMetadata } from "~/ui/components/PageMetadata";
+import { resolveEinreichungPresentation } from "~/ui/components/verfahren/presentation/validierungPresentation";
+import VerfahrenDraftKlageeinreichungSection, {
+  type EinreichungDetails,
+} from "~/ui/components/verfahren/VerfahrenDraftKlageeinreichungSection";
+import VerfahrenEinreichungOutcomeBanner from "~/ui/components/verfahren/VerfahrenEinreichungOutcomeBanner";
+import VerfahrenEinreichungTimeline from "~/ui/components/verfahren/VerfahrenEinreichungTimeline";
+import VerfahrenLoader from "~/ui/components/verfahren/VerfahrenLoader.static";
+import VerfahrenOverviewCard, {
+  DELETE_VERFAHREN_FORM_TYPE,
+} from "~/ui/components/verfahren/VerfahrenOverviewCard";
+import VerfahrenTimelineStep from "~/ui/components/verfahren/VerfahrenTimelineStep";
+import { CREATE_EINREICHUNG_FORM_TYPE } from "~/ui/components/verfahren/VerfahrenWeitereEinreichungArtStep";
+import VerfahrenWeitereEinreichungSection, {
+  DELETE_EINREICHUNG_FORM_TYPE,
+} from "~/ui/components/verfahren/VerfahrenWeitereEinreichungSection";
+import { useEinreichungSubmission } from "~/ui/hooks/useEinreichungSubmission";
 
 // =============================================================================
 // Loader

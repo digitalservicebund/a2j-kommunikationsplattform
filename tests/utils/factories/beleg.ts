@@ -1,4 +1,4 @@
-import { Beleg } from "~/domain/entities/beleg/beleg.entity";
+import { Beleg } from "~/domain/entities/beleg";
 
 export function makeBeleg(params?: Partial<Beleg>): Beleg {
   return {

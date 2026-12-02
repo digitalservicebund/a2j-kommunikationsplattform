@@ -7,7 +7,7 @@
     "internalPattern": ["~/", "~tests/"]
   },
   "sortTailwindcss": {
-    "stylesheet": "./app/styles.css",
+    "stylesheet": "./app/ui/stylesheets/styles.css",
     "functions": ["clsx"]
   }
 }

@@ -1,4 +1,4 @@
-import { AuthProvider, AuthSession } from "~/services/auth/auth.types";
+import { AuthProvider, AuthSession } from "~/core/services/auth/auth.types";
 
 export function makeAuthSession(params?: Partial<AuthSession>): AuthSession {
   return {

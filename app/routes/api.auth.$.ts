@@ -1,5 +1,5 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { auth } from "~/services/auth/betterAuth.server";
+import { auth } from "~/core/services/auth/betterAuth.server";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   auth.handler(request);

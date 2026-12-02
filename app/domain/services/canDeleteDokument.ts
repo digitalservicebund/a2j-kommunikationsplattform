@@ -1,5 +1,5 @@
-import type { DokumentType } from "~/domain/entities/dokument/dokument.entity";
-import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
+import type { DokumentType } from "~/domain/entities/dokument";
+import type { Einreichung } from "~/domain/entities/einreichung";
 import isKlageeinreichung from "~/domain/services/isKlageeinreichung";
 
 // The auto-managed XJustiz-Dokument may never be deleted. In the

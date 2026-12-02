@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { PageMetadata } from "~/components/PageMetadata";
-import { useTranslations } from "~/services/translations/context";
+import { useTranslations } from "~/core/translations/context";
+import { PageMetadata } from "~/ui/components/PageMetadata";
 
 export default function ErrorPage() {
   const { shared, errorMessages } = useTranslations();

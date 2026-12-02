@@ -1,4 +1,4 @@
-import type { Validierungsstatus } from "~/domain/entities/validierungsstatus/validierungsstatus.entity";
+import type { Validierungsstatus } from "~/domain/entities/validierungsstatus";
 
 export function isValidierungslaufRunning(
   validierungsstatus: Validierungsstatus,

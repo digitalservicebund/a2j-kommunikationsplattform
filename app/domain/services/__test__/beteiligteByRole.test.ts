@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
-} from "../../entities/codelisten/rollenbezeichnung.entity";
+} from "../../entities/codelisten/rollenbezeichnung";
 import {
   getBeteiligteByRoleCode,
   getBeteiligteDisplayName,

@@ -4,23 +4,17 @@ import { makeDokument } from "~tests/utils/factories/dokument";
 import { makeEinreichung } from "~tests/utils/factories/einreichung";
 import { makeValidierungsstatus } from "~tests/utils/factories/validierungsstatus";
 import { makeVerfahren } from "~tests/utils/factories/verfahren";
-import { fetchDokumente } from "../../infrastructure/repositories/dokumentRepository.server";
+import { fetchDokumente } from "../../repositories/dokumentRepository.server";
 import {
   fetchEinreichungenById,
   fetchEinreichungValidierungsstatus,
-} from "../../infrastructure/repositories/einreichungRepository.server";
-import { fetchVerfahrenById } from "../../infrastructure/repositories/verfahrenRepository.server";
+} from "../../repositories/einreichungRepository.server";
+import { fetchVerfahrenById } from "../../repositories/verfahrenRepository.server";
 import loadVerfahrenEinreichungenOverview from "../loadVerfahrenEinreichungenOverview.server";
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/einreichungRepository.server"),
-);
-vi.mock(
-  import("~/domain/infrastructure/repositories/dokumentRepository.server"),
-);
+vi.mock(import("~/domain/repositories/verfahrenRepository.server"));
+vi.mock(import("~/domain/repositories/einreichungRepository.server"));
+vi.mock(import("~/domain/repositories/dokumentRepository.server"));
 
 describe("loadVerfahrenEinreichungenOverview", () => {
   beforeEach(() => {

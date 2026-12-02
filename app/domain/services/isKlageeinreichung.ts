@@ -1,7 +1,7 @@
 import {
   type Einreichung,
   KLAGEEINREICHUNG_NAME,
-} from "~/domain/entities/einreichung/einreichung.entity";
+} from "~/domain/entities/einreichung";
 
 export default function isKlageeinreichung(
   einreichung: Pick<Einreichung, "name">,

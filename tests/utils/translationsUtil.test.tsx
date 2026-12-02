@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { useTranslations } from "~/services/translations/context";
+import { useTranslations } from "~/core/translations/context";
 import { renderWithTestTranslations } from "./translationsUtil";
 
 function TestComponent() {

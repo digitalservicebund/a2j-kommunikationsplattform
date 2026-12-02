@@ -1,5 +1,5 @@
-import type { Einreichung } from "~/domain/entities/einreichung/einreichung.entity";
-import type { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
+import type { Einreichung } from "~/domain/entities/einreichung";
+import type { Verfahren } from "~/domain/entities/verfahren";
 import { isEinreichungDraft } from "~/domain/services/findEinreichungDraft";
 
 /**

@@ -1,12 +1,12 @@
-import { fetchDokumente } from "~/domain/infrastructure/repositories/dokumentRepository.server";
+import { AuthSession } from "~/core/services/auth/auth.types";
+import { logger } from "~/core/services/logger.server";
+import { fetchDokumente } from "~/domain/repositories/dokumentRepository.server";
 import {
   fetchEinreichungenById,
   fetchEinreichungValidierungsstatus,
-} from "~/domain/infrastructure/repositories/einreichungRepository.server";
-import { fetchVerfahrenById } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
-import { AuthSession } from "~/services/auth/auth.types";
-import { logger } from "~/utils/logger.server";
-import { Validierungsstatus } from "../entities/validierungsstatus/validierungsstatus.entity";
+} from "~/domain/repositories/einreichungRepository.server";
+import { fetchVerfahrenById } from "~/domain/repositories/verfahrenRepository.server";
+import { Validierungsstatus } from "../entities/validierungsstatus";
 import type {
   Dokument,
   EinreichungWithValidierungsstatusDetails,

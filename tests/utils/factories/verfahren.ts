@@ -1,4 +1,4 @@
-import { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
+import { Verfahren } from "~/domain/entities/verfahren";
 import {
   makeNatuerlichePersonBeteiligung,
   makeRAKanzleiBeteiligung,

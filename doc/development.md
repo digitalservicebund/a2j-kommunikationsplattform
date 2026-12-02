@@ -177,5 +177,5 @@ See [`compose.yaml`](../compose.yaml) for the Docker Compose configuration.
 ## Further Reading
 
 - [Architecture Overview](./architecture.md)
-- [Project Structure](./PROJECT_STRUCTURE.md)
+- [Project Structure](./project-structure.md)
 - [Coding Standards](./coding-standards.md)

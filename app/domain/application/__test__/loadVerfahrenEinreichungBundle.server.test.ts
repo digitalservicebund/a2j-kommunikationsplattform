@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { fetchDokumente } from "~/domain/infrastructure/repositories/dokumentRepository.server";
+import { fetchDokumente } from "~/domain/repositories/dokumentRepository.server";
 import {
   fetchEinreichungenById,
   fetchEinreichungValidierungsstatus,
-} from "~/domain/infrastructure/repositories/einreichungRepository.server";
-import { fetchVerfahrenById } from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+} from "~/domain/repositories/einreichungRepository.server";
+import { fetchVerfahrenById } from "~/domain/repositories/verfahrenRepository.server";
 import { makeAuthSession } from "~tests/utils/factories/authSession";
 import { makeDokument } from "~tests/utils/factories/dokument";
 import { makeEinreichung } from "~tests/utils/factories/einreichung";
@@ -12,17 +12,11 @@ import { makeValidierungsstatus } from "~tests/utils/factories/validierungsstatu
 import { makeVerfahren } from "~tests/utils/factories/verfahren";
 import loadVerfahrenEinreichungBundle from "../loadVerfahrenEinreichungBundle.server";
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/verfahrenRepository.server"),
-);
+vi.mock(import("~/domain/repositories/verfahrenRepository.server"));
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/einreichungRepository.server"),
-);
+vi.mock(import("~/domain/repositories/einreichungRepository.server"));
 
-vi.mock(
-  import("~/domain/infrastructure/repositories/dokumentRepository.server"),
-);
+vi.mock(import("~/domain/repositories/dokumentRepository.server"));
 
 describe("loadVerfahrenEinreichungBundle", () => {
   beforeEach(() => {

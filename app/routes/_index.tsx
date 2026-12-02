@@ -1,29 +1,29 @@
 import React, { Ref, RefObject, Suspense, useRef } from "react";
 import { Await, Link, useLoaderData } from "react-router";
 import z from "zod";
-import Alert from "~/components/Alert";
-import { useLoadMore } from "~/components/hooks/useLoadMore";
-import { useParamsState } from "~/components/hooks/useParamsState";
-import Icon from "~/components/Icon";
-import Loader from "~/components/Loader";
-import { PageMetadata } from "~/components/PageMetadata";
-import ScrollToTopButton from "~/components/ScrollToTopButton";
-import { sortOptions } from "~/components/verfahren/presentation/sortOptions";
-import { VerfahrenCounter } from "~/components/verfahren/VerfahrenCounter";
-import VerfahrenFilterBar from "~/components/verfahren/VerfahrenFilterBar";
-import { VerfahrenLoadMoreButton } from "~/components/verfahren/VerfahrenLoadMoreButton";
-import { VerfahrenTable } from "~/components/verfahren/VerfahrenTable";
-import { requireAuthSession } from "~/domain/application/routeContext.server";
-import type { CodeWert } from "~/domain/entities/codelisten/codeWert.entity";
-import type { Verfahren } from "~/domain/entities/verfahren/verfahren.entity";
-import { fetchGerichte } from "~/domain/infrastructure/repositories/stammdatenRepository.server";
+import { useTranslations } from "~/core/translations/context";
+import type { CodeWert } from "~/domain/entities/codelisten/codeWert";
+import type { Verfahren } from "~/domain/entities/verfahren";
+import { fetchGerichte } from "~/domain/repositories/stammdatenRepository.server";
 import {
   fetchVerfahren,
   FetchVerfahrenOptionsSchema,
-} from "~/domain/infrastructure/repositories/verfahrenRepository.server";
+} from "~/domain/repositories/verfahrenRepository.server";
 import { VERFAHREN_PAGE_LIMIT } from "~/domain/services/verfahrenListOptions";
-import { authMiddleware } from "~/middleware/auth.server";
-import { useTranslations } from "~/services/translations/context";
+import { requireAuthSession } from "~/routes/helpers/routeContext.server";
+import { authMiddleware } from "~/routes/middleware/auth.server";
+import Alert from "~/ui/components/Alert";
+import Icon from "~/ui/components/Icon";
+import Loader from "~/ui/components/Loader";
+import { PageMetadata } from "~/ui/components/PageMetadata";
+import ScrollToTopButton from "~/ui/components/ScrollToTopButton";
+import { sortOptions } from "~/ui/components/verfahren/presentation/sortOptions";
+import { VerfahrenCounter } from "~/ui/components/verfahren/VerfahrenCounter";
+import VerfahrenFilterBar from "~/ui/components/verfahren/VerfahrenFilterBar";
+import { VerfahrenLoadMoreButton } from "~/ui/components/verfahren/VerfahrenLoadMoreButton";
+import { VerfahrenTable } from "~/ui/components/verfahren/VerfahrenTable";
+import { useLoadMore } from "~/ui/hooks/useLoadMore";
+import { useParamsState } from "~/ui/hooks/useParamsState";
 import { Route } from "./+types/_index";
 
 export type VerfahrenLoaderData = {

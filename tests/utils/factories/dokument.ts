@@ -1,4 +1,4 @@
-import { Dokument } from "~/domain/entities/dokument/dokument.entity";
+import { Dokument } from "~/domain/entities/dokument";
 
 export function makeDokument(params: Partial<Dokument> = {}): Dokument {
   return {

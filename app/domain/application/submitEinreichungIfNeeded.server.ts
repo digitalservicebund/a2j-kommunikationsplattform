@@ -1,11 +1,11 @@
-import { fetchBelege } from "~/domain/infrastructure/repositories/belegRepository.server";
-import { fetchDokumente } from "~/domain/infrastructure/repositories/dokumentRepository.server";
+import { AuthSession } from "~/core/services/auth/auth.types";
+import { fetchBelege } from "~/domain/repositories/belegRepository.server";
+import { fetchDokumente } from "~/domain/repositories/dokumentRepository.server";
 import {
   fetchEinreichungById,
   submitEinreichungen,
-} from "~/domain/infrastructure/repositories/einreichungRepository.server";
+} from "~/domain/repositories/einreichungRepository.server";
 import hasSchriftstueck from "~/domain/services/hasSchriftstueck";
-import { AuthSession } from "~/services/auth/auth.types";
 
 type SubmitEinreichungIfNeededOptions = {
   verfahrenId: string;

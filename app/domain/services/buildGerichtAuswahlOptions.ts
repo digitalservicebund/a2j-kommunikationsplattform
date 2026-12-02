@@ -1,5 +1,5 @@
-import type { Gericht } from "~/domain/entities/codelisten/gericht.entity";
-import type { ZovGericht } from "~/domain/entities/gericht/zovGerichte";
+import type { Gericht } from "~/domain/entities/codelisten/gericht";
+import type { ZovGericht } from "~/domain/entities/zovGerichte";
 
 export type GerichtAuswahlOption = {
   value: string;

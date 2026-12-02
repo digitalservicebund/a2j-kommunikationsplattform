@@ -1,10 +1,10 @@
-import { Rolle } from "~/domain/entities/beteiligung/rollen.entity";
 import {
   Rollenbezeichnung,
   ROLLENBEZEICHNUNG_CODE_BEKLAGTE,
   ROLLENBEZEICHNUNG_CODE_KLAEGERIN,
   ROLLENBEZEICHNUNG_CODE_PROZESSBEVOLLMAECHTIGTE,
-} from "~/domain/entities/codelisten/rollenbezeichnung.entity";
+} from "~/domain/entities/codelisten/rollenbezeichnung";
+import { Rolle } from "~/domain/entities/rollen";
 
 export function makeRolle(params?: Partial<Rolle>): Rolle {
   return {

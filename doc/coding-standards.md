@@ -9,7 +9,7 @@ This document lists the conventions and patterns that should be followed when wo
 
 ### Code Placement
 
-- Try keeping domain logic out of `app/components/` and `app/routes/`; put
+- Try keeping domain logic out of `app/ui/` and `app/routes/`; put
   it into `app/domain/` instead (e.g., functions exported from a file in `app/domain/services/`).
 
 - Conversely, try avoiding purely presentational logic in `app/domain/` and co-locate it with component or route code instead.
@@ -20,14 +20,14 @@ This document lists the conventions and patterns that should be followed when wo
 
 ### UI Text
 
-- Do not hardcode user-visible text; instead, always define translation strings in [`app/services/translations/de.ts`](../app/services/translations/de.ts) and use those instead.
+- Do not hardcode user-visible text; instead, always define translation strings in [`app/core/translations/de.ts`](../app/core/translations/de.ts) and use those instead.
 
-- In a component, use our [`useTranslations()` hook](../app/services/translations/context.tsx) to retrieve the translations object, store it in a variable (named `t` by convention) and use that to access the translation strings.
+- In a component, use our [`useTranslations()` hook](../app/core/translations/context.tsx) to retrieve the translations object, store it in a variable (named `t` by convention) and use that to access the translation strings.
 
   **Example:**
 
   ```tsx
-  import { useTranslations } from "~/services/translations/context";
+  import { useTranslations } from "~/core/translations/context";
 
   export default function Example() {
     const t = useTranslations();

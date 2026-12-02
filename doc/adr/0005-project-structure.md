@@ -4,7 +4,7 @@ Date: 2026-05-22
 
 ## Status
 
-Accepted
+Superseded by [11. Revised codebase structure](./0011-revised-codebase-structure.md)
 
 ## Context
 
