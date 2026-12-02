@@ -39,7 +39,7 @@ WORKDIR /app-deps
 COPY package.json package-lock.json ./
 
 RUN npm config set ignore-scripts true
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --omit=optional
 
 # ==============================================================================
 # STAGE: Production image
