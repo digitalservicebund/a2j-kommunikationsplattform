@@ -5,6 +5,7 @@ import { logger } from "~/core/services/logger.server";
 import de from "~/core/translations/de";
 import {
   actionError,
+  actionErrorResponse,
   actionFieldErrorsResponse,
   actionInvalid,
   actionResultFromApiError,
@@ -65,6 +66,23 @@ describe("actionError", () => {
       status: "error",
       error: "Löschen fehlgeschlagen.",
       data: { verfahrenId: "v-1" },
+    });
+  });
+});
+
+describe("actionErrorResponse", () => {
+  it("wraps the error and its data in a response with the given status", () => {
+    const response = actionErrorResponse("Löschen fehlgeschlagen.", {
+      data: { formType: "delete", dokumentId: "d-1" },
+      status: 403,
+    });
+    expect(response).toMatchObject({
+      data: {
+        status: "error",
+        error: "Löschen fehlgeschlagen.",
+        data: { formType: "delete", dokumentId: "d-1" },
+      },
+      init: { status: 403 },
     });
   });
 });
