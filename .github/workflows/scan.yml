@@ -2,7 +2,7 @@ name: Vulnerability Scan
 
 on:
   schedule:
-    - cron: "0 6 * * *" # Every day at 8am
+    - cron: "0 6 * * *" # Every day at 06:00 UTC
   # Allow to run this workflow manually
   workflow_dispatch:
     inputs:
@@ -52,20 +52,14 @@ jobs:
           output: "trivy-results.sarif"
           severity: "CRITICAL,HIGH"
 
-      - name: Check trivy results
+      - name: Check Trivy results
         run: |
-          if grep -qE 'HIGH|CRITICAL' trivy-results.sarif; then
-            echo "Vulnerabilities found:"
-
-            jq -r '
-              .runs[].results[] |
-              "Rule ID: \(.ruleId)\n" +
-              "Package: \(.message.text | split("\n")[0] | ltrimstr("Package: "))\n" +
-              "Installed Version: \(.message.text | split("\n")[1] | ltrimstr("Installed Version: "))\n" +
-              "Severity: \(.message.text | split("\n")[2] | ltrimstr("Severity: "))\n" +
-              "\(.message.text | split("\n")[4] | ltrimstr("Link: "))\n"
-            ' trivy-results.sarif
-            # Exit with error status
+          high_or_critical_results=$(jq '[.runs[].results[] | select(.message.text | test("Severity: (HIGH|CRITICAL)"))]' trivy-results.sarif)
+          high_or_critical_count=$(jq 'length' <<< "$high_or_critical_results")
+          if [ "$high_or_critical_count" -gt 0 ]; then
+            echo "Vulnerabilities with severity HIGH or CRITICAL found:"
+            echo ""
+            jq -r '.[] | "\(.message.text)\nLocation: \(.locations[0].message.text)\n"' <<< "$high_or_critical_results"
             exit 1
           else
             echo "No significant vulnerabilities found"
