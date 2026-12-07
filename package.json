@@ -23,7 +23,7 @@
     "compose:stop": "docker-compose stop"
   },
   "dependencies": {
-    "@kern-ux/native": "^2.9.0",
+    "@kern-ux/native": "^2.10.1",
     "@react-router/express": "^8.5.3",
     "@react-router/node": "^8.5.3",
     "@react-router/serve": "^8.5.3",
