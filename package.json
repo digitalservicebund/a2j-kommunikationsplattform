@@ -28,7 +28,7 @@
     "@react-router/node": "^8.5.3",
     "@react-router/serve": "^8.5.3",
     "@sentry/react-router": "^11.21.0",
-    "better-auth": "^1.7.27",
+    "better-auth": "^1.7.30",
     "clsx": "^2.1.1",
     "compression": "^1.8.2",
     "es-toolkit": "^1.53.2",
