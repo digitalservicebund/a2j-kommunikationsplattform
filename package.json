@@ -65,7 +65,7 @@
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "msw": "^3.0.9",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2006",
     "prettier-plugin-organize-imports": "^4.3.0",
