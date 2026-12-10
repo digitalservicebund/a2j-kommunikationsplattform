@@ -45,7 +45,7 @@ RUN npm ci --omit=dev --omit=optional
 # STAGE: Production image
 # ==============================================================================
 
-FROM gcr.io/distroless/nodejs26-debian13@sha256:f85ef9442fcc1358b379e2dd37e1514e08f02cf3df92bb3f87be946c05507b0b
+FROM gcr.io/distroless/nodejs26-debian13@sha256:a307edfda334371b461bf80568737212ebe54ce19db8d52a258b97b89d9350ed
 
 WORKDIR /app
 
