@@ -41,8 +41,15 @@ describe("toRootRelativeURLString", () => {
     expect(toRootRelativeURLString(url, baseURL)).toBeNull();
   });
 
-  it("returns false for scheme-less cross-origin URL string", () => {
+  it("returns null for scheme-less cross-origin URL string", () => {
     const url = "//malicous-website.com/foo";
     expect(toRootRelativeURLString(url, baseURL)).toBeNull();
+  });
+
+  it("collapses leading pathname slashes at to avoid returning a scheme-less absolute URL", () => {
+    const url = "http://example.com//malicious-website.com/foo";
+    expect(toRootRelativeURLString(url, baseURL)).toBe(
+      "/malicious-website.com/foo",
+    );
   });
 });

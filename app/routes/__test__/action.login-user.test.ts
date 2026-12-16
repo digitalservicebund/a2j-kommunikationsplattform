@@ -39,7 +39,7 @@ describe("/action/login-user action", () => {
   }
 
   function callLoginAction(formData: FormData) {
-    const request = new Request("http://localhost/action/login-user", {
+    const request = new Request("https://kompla.example/action/login-user", {
       method: "POST",
       body: formData,
     });
@@ -192,6 +192,24 @@ describe("/action/login-user action", () => {
         expect.objectContaining({
           body: expect.objectContaining({
             callbackURL: "/",
+          }),
+        }),
+      );
+    });
+
+    it("collapses slashes at the start of the path if the URL is absolute", async () => {
+      const nextURL = "https://kompla.example//malicious-website.com";
+
+      const formData = new FormData();
+      formData.append("loginType", LoginType.KomplaIdp);
+      formData.append("next", nextURL);
+
+      await callLoginAction(formData);
+
+      expect(auth.api.signInSocial).toHaveBeenCalledWith(
+        expect.objectContaining({
+          body: expect.objectContaining({
+            callbackURL: "/malicious-website.com",
           }),
         }),
       );

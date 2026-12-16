@@ -6,7 +6,7 @@ import {
   LoginType,
 } from "~/core/services/auth/auth.types";
 import { auth } from "~/core/services/auth/betterAuth.server";
-import { isSameOriginURL } from "~/core/utils/urls";
+import { toRootRelativeURLString } from "~/core/utils/urls";
 import { parseActionFormData } from "~/routes/helpers/actionInput";
 import { Route } from "./+types/action.login-user";
 
@@ -54,7 +54,7 @@ const ActionInputSchema = z.object({
 export async function action({ request, url }: Route.ActionArgs) {
   const formData = await request.formData();
   const { loginType, next } = parseActionFormData(formData, ActionInputSchema);
-  const nextURL = next && isSameOriginURL(next, url) ? next : "/";
+  const nextURL = (next && toRootRelativeURLString(next, url)) ?? "/";
 
   switch (loginType) {
     case LoginType.BeA:
