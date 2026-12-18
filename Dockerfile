@@ -4,7 +4,7 @@
 # STAGE: Base image used in the build stages below
 # ==============================================================================
 
-FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build-base
+FROM node:26.15.1-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS build-base
 
 # ==============================================================================
 # STAGE: Install build dependencies and build the app
@@ -45,7 +45,7 @@ RUN npm ci --omit=dev --omit=optional
 # STAGE: Production image
 # ==============================================================================
 
-FROM gcr.io/distroless/nodejs26-debian13@sha256:f85ef9442fcc1358b379e2dd37e1514e08f02cf3df92bb3f87be946c05507b0b
+FROM gcr.io/distroless/nodejs26-debian13@sha256:351a33934f885827006929ac6195ad0b6dacd860f039285affa9ff7f23daa578
 
 WORKDIR /app
 
