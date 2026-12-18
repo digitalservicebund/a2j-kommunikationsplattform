@@ -66,7 +66,7 @@ jobs:
         run: npm run build
 
       - name: Send failure to Slack
-        uses: digitalservicebund/notify-on-failure-gha@b8fdda76a38fa8e94cf623ebdd03e4570bc4ceb0 # v1.9.0
+        uses: digitalservicebund/notify-on-failure-gha@13f4beb1ff65d1161a68ee2a71621ecfbb830e9f # v1.10.0
         if: ${{ failure() && github.ref == 'refs/heads/main' }}
         with:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
@@ -153,7 +153,7 @@ jobs:
         run: cosign attest --yes --replace --predicate vulnerabilities.json --type vuln ghcr.io/${{ env.IMAGE_NAME }}:${{ github.sha }}
 
       - name: Send failure to Slack
-        uses: digitalservicebund/notify-on-failure-gha@b8fdda76a38fa8e94cf623ebdd03e4570bc4ceb0 # v1.9.0
+        uses: digitalservicebund/notify-on-failure-gha@13f4beb1ff65d1161a68ee2a71621ecfbb830e9f # v1.10.0
         if: ${{ failure() }}
         with:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
@@ -196,7 +196,7 @@ jobs:
           argocd_sync_timeout: 600
 
       - name: Send failure to Slack
-        uses: digitalservicebund/notify-on-failure-gha@b8fdda76a38fa8e94cf623ebdd03e4570bc4ceb0 # v1.9.0
+        uses: digitalservicebund/notify-on-failure-gha@13f4beb1ff65d1161a68ee2a71621ecfbb830e9f # v1.10.0
         if: ${{ failure() }}
         with:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
@@ -263,7 +263,7 @@ jobs:
           path: tests/e2e/playwright-report
 
       - name: Send failure to Slack
-        uses: digitalservicebund/notify-on-failure-gha@b8fdda76a38fa8e94cf623ebdd03e4570bc4ceb0 # v1.9.0
+        uses: digitalservicebund/notify-on-failure-gha@13f4beb1ff65d1161a68ee2a71621ecfbb830e9f # v1.10.0
         if: ${{ failure() }}
         with:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
@@ -294,7 +294,7 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
       - name: Send failure to Slack
-        uses: digitalservicebund/notify-on-failure-gha@b8fdda76a38fa8e94cf623ebdd03e4570bc4ceb0 # v1.9.0
+        uses: digitalservicebund/notify-on-failure-gha@13f4beb1ff65d1161a68ee2a71621ecfbb830e9f # v1.10.0
         if: ${{ failure() }}
         with:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
