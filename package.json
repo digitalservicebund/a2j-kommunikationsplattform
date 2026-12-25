@@ -62,7 +62,7 @@
     "@vitest/coverage-istanbul": "^5.1.2",
     "@vitest/expect": "^5.1.2",
     "commitlint": "^21.2.4",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jsdom": "^31.2.0",
     "msw": "^3.0.13",
     "oxfmt": "^0.83.0",
